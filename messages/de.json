@@ -710,7 +710,10 @@
     "homeQuickCompliance": "Compliance & Zertifikate",
     "homeQuickComplianceDesc": "SHA-256-Compliance-Zertifikate erstellen und Audit-Ledger exportieren (CSV/JSON).",
     "homeQuickDigitalLab": "Digitales Labor",
-    "homeQuickDigitalLabDesc": "Lumen Nexus Glass-Workbench — Inventar, Formulierungs-Canvas und erweiterte Prozesssteuerung."
+    "homeQuickDigitalLabDesc": "Lumen Nexus Glass-Workbench — Inventar, Formulierungs-Canvas und erweiterte Prozesssteuerung.",
+    "sidebarSectionBritagrid": "BritaGrid",
+    "sidebarNavBritagrid": "BritaGrid",
+    "sidebarNavFrota": "Mobile Flotte"
   },
   "LanguageSelector": {
     "selectRegion": "Region wählen"
@@ -1710,7 +1713,10 @@
     "ctaEnter": "Tresor öffnen",
     "ctaCatalog": "Katalog ansehen",
     "footerCopyright": "© {year} Leno.Software",
-    "footerStatus": "Barra do Garças · MT"
+    "footerStatus": "Barra do Garças · MT",
+    "productNavAria": "Leno.Software Produkte",
+    "navBritagrid": "BritaGrid",
+    "navFrota": "Mobile Flotte"
   },
   "Catalog": {
     "eyebrow": "Technischer Katalog",
@@ -1744,5 +1750,93 @@
     "readyVolume": "Fertigvolumen",
     "costPerLiter": "Kosten je Fertigliter",
     "savings": "Differenz zu den aktuellen Kosten"
+  },
+  "Britagrid": {
+    "metaTitleHub": "BritaGrid — mobile Brech- und Siebanlagen | Leno.Software",
+    "metaDescriptionHub": "BritaGrid von Leno.Software listet mobile Brech- und Siebanlagen. Direkter Kontakt bleibt in der Plattform gesperrt.",
+    "metaTitleFrota": "Mobile Flotte — Brechen und Sieben | Leno.Software",
+    "metaDescriptionFrota": "Katalog mobiler Backen-, Kegel- und Prallbrecher sowie Siebe und Scalper unter Leno.Software.",
+    "brandLine": "BritaGrid · Leno.Software",
+    "navAria": "BritaGrid Navigation",
+    "navHome": "Start",
+    "navHub": "BritaGrid",
+    "navFrota": "Flotte",
+    "hubEyebrow": "Mobiles Brechen und Sieben",
+    "hubTitle": "Anlagen, die der Front folgen",
+    "hubLead": "BritaGrid ist die Leno.Software-Oberfläche für mobile Brech- und Siebanlagen. Jede Karte ist eine echte Anlage auf Raupen oder Rädern, mit Kreis, Leistung und Status. Direkter Kontakt bleibt in der Plattform.",
+    "hubCta": "Flotte öffnen",
+    "frotaEyebrow": "Flottenkatalog",
+    "frotaTitle": "Mobile Brech- und Siebanlagen",
+    "frotaLead": "Backen-, Kegel- und Prallbrecher, geschlossener Kreislauf, Scalper und Siebe. Veröffentlicht als mobile Anlagen. Der Betreiber erscheint als Leno.Software bis zur Freigabe.",
+    "frotaCta": "Zurück zu BritaGrid",
+    "statSets": "Anlagen",
+    "statCrushing": "Brechen",
+    "statScreening": "Sieben",
+    "empty": "Derzeit ist keine mobile Anlage veröffentlicht.",
+    "capacity": "Leistung",
+    "capacityValue": "{value} t/h",
+    "circuit": "Kreis",
+    "hourReference": "Stundenreferenz",
+    "operator": "Betreiber",
+    "contactLockedTitle": "Kontakt gesperrt",
+    "contactLockedBody": "Telefon, WhatsApp, E-Mail, Profile und externe Links bleiben verborgen. Leno.Software gibt sie auf diesem Bildschirm nicht frei.",
+    "status_disponivel": "Verfügbar",
+    "status_reservado": "Reserviert",
+    "status_em_operacao": "Im Einsatz",
+    "status_operacional": "Betriebsbereit",
+    "status_alerta": "Alarm",
+    "status_em_manutencao": "In Wartung",
+    "types": {
+      "britador_mandibulas": "Raupen-Backenbrecher",
+      "britador_conico": "Raupen-Kegelbrecher",
+      "britador_impacto": "Raupen-Prallbrecher",
+      "peneira_inclinada": "Schrägsieb",
+      "scalper": "Scalper",
+      "conjunto_fechado": "Anlage im geschlossenen Kreis",
+      "britador_mandibulas_compacto": "Kompakter Backenbrecher auf Rädern",
+      "peneira_horizontal": "Horizontalsieb"
+    },
+    "regions": {
+      "circuito_primario": "Primärkreis",
+      "circuito_secundario": "Sekundärkreis",
+      "circuito_terciario": "Tertiärkreis",
+      "classificacao": "Klassierung",
+      "pre_classificacao": "Vorabsiebung",
+      "circuito_fechado": "Geschlossener Kreis"
+    },
+    "sets": {
+      "set-mj-250": {
+        "name": "Mobiler Backenbrecher",
+        "description": "Raupen-Backenbrecher für die Primärzerkleinerung. Breite Aufgabe, dieselhydraulischer Antrieb und Produktband. Mobile Anlage, kein stationäres Werk."
+      },
+      "set-mc-180": {
+        "name": "Mobiler Kegelbrecher",
+        "description": "Kegelbrecher mittlerer Kammer auf Raupen für die Sekundärstufe. Hydraulische Spaltverstellung und Produktband."
+      },
+      "set-mi-160": {
+        "name": "Mobiler Horizontal-Prallbrecher",
+        "description": "Horizontal-Prallbrecher auf Raupen für kubische Körnung in der Tertiärstufe und für Beton- oder Gesteinsrecycling. Verstellbarer Prallschwinger."
+      },
+      "set-ps-320": {
+        "name": "Schrägsieb mit drei Decks",
+        "description": "Geneigtes Dreidecksieb auf Raupen. Trennt das Produkt in drei Fraktionen, mit Laufsteg und Abwürfen."
+      },
+      "set-sc-150": {
+        "name": "Scalper mit zwei Decks",
+        "description": "Zweideck-Scalper auf Raupen, der Feinanteil und Überkorn vor dem Primärbrecher abtrennt. Schwerer Rost und Unterkornband."
+      },
+      "set-cf-140": {
+        "name": "Geschlossener Kegel mit Rückführung",
+        "description": "Ein Chassis mit Kegelbrecher und Rückführsieb. Überkorn geht zurück in den Kegel, das Unterkorn verlässt die Anlage klassiert."
+      },
+      "set-mj-90": {
+        "name": "Kompakter Backenbrecher auf Rädern",
+        "description": "Kompakter Backenbrecher auf Rädern für kurze Fronten und enge Plätze. Kleinerer Primärsatz mit Aufgabe und Band."
+      },
+      "set-ph-220": {
+        "name": "Horizontalsieb mit zwei Decks",
+        "description": "Horizontales Zweidecksieb auf Raupen mit elliptischer Bewegung, für die Nachklassierung mittlerer Fraktionen."
+      }
+    }
   }
 }

@@ -710,7 +710,10 @@
         "colAfter": "After (preview)"
       }
     },
-    "executiveLogout": "Logout"
+    "executiveLogout": "Logout",
+    "sidebarSectionBritagrid": "BritaGrid",
+    "sidebarNavBritagrid": "BritaGrid",
+    "sidebarNavFrota": "Mobile fleet"
   },
   "LanguageSelector": {
     "selectRegion": "Select Region"
@@ -1710,7 +1713,10 @@
     "ctaEnter": "Enter the vault",
     "ctaCatalog": "View the catalog",
     "footerCopyright": "© {year} Leno.Software",
-    "footerStatus": "Barra do Garças · MT"
+    "footerStatus": "Barra do Garças · MT",
+    "productNavAria": "Leno.Software products",
+    "navBritagrid": "BritaGrid",
+    "navFrota": "Mobile fleet"
   },
   "Catalog": {
     "eyebrow": "Technical catalog",
@@ -1744,5 +1750,93 @@
     "readyVolume": "Ready volume",
     "costPerLiter": "Cost per ready liter",
     "savings": "Difference versus current cost"
+  },
+  "Britagrid": {
+    "metaTitleHub": "BritaGrid — mobile crushing and screening | Leno.Software",
+    "metaDescriptionHub": "BritaGrid by Leno.Software lists tracked and wheeled crushing and screening sets. Direct contact stays locked inside the platform.",
+    "metaTitleFrota": "Mobile fleet — crushing and screening | Leno.Software",
+    "metaDescriptionFrota": "Catalog of mobile jaw, cone and impact crushers plus screens and scalpers operated under Leno.Software.",
+    "brandLine": "BritaGrid · Leno.Software",
+    "navAria": "BritaGrid navigation",
+    "navHome": "Home",
+    "navHub": "BritaGrid",
+    "navFrota": "Fleet",
+    "hubEyebrow": "Mobile crushing and screening",
+    "hubTitle": "Sets that move with the face",
+    "hubLead": "BritaGrid is the Leno.Software surface for mobile crushing and screening. Each card is a real set: tracked or wheeled, with circuit, capacity and status. Direct contact stays inside the platform.",
+    "hubCta": "Open the fleet",
+    "frotaEyebrow": "Fleet catalog",
+    "frotaTitle": "Mobile crushing and screening sets",
+    "frotaLead": "Jaw, cone and impact crushers, closed-circuit plants, scalpers and screens. Published as mobile sets, with the operator shown only as Leno.Software until release.",
+    "frotaCta": "Back to BritaGrid",
+    "statSets": "Sets",
+    "statCrushing": "Crushing",
+    "statScreening": "Screening",
+    "empty": "No mobile set is published right now.",
+    "capacity": "Capacity",
+    "capacityValue": "{value} t/h",
+    "circuit": "Circuit",
+    "hourReference": "Hour reference",
+    "operator": "Operator",
+    "contactLockedTitle": "Contact locked",
+    "contactLockedBody": "Phone, WhatsApp, email, social handles and external links stay hidden. Leno.Software does not release them on this screen.",
+    "status_disponivel": "Available",
+    "status_reservado": "Reserved",
+    "status_em_operacao": "In operation",
+    "status_operacional": "Operational",
+    "status_alerta": "Alert",
+    "status_em_manutencao": "In maintenance",
+    "types": {
+      "britador_mandibulas": "Tracked jaw crusher",
+      "britador_conico": "Tracked cone crusher",
+      "britador_impacto": "Tracked impact crusher",
+      "peneira_inclinada": "Inclined screen",
+      "scalper": "Scalper",
+      "conjunto_fechado": "Closed-circuit set",
+      "britador_mandibulas_compacto": "Wheeled compact jaw",
+      "peneira_horizontal": "Horizontal screen"
+    },
+    "regions": {
+      "circuito_primario": "Primary circuit",
+      "circuito_secundario": "Secondary circuit",
+      "circuito_terciario": "Tertiary circuit",
+      "classificacao": "Classification",
+      "pre_classificacao": "Pre-screening",
+      "circuito_fechado": "Closed circuit"
+    },
+    "sets": {
+      "set-mj-250": {
+        "name": "Tracked jaw crusher",
+        "description": "Tracked primary jaw for aggregate reduction. Wide feed, diesel-hydraulic drive and a product belt. A mobile set, not a fixed plant."
+      },
+      "set-mc-180": {
+        "name": "Tracked cone crusher",
+        "description": "Medium-chamber cone on tracks for secondary reduction. Hydraulic closed-side setting and a product belt."
+      },
+      "set-mi-160": {
+        "name": "Tracked horizontal impact crusher",
+        "description": "Horizontal impactor on tracks for tertiary shape and for concrete or rock recycling. Adjustable curtain and blow bars."
+      },
+      "set-ps-320": {
+        "name": "Three-deck inclined screen",
+        "description": "Tracked inclined screen with three decks. Splits the mobile-plant product into three sizes, with walkway and discharge chutes."
+      },
+      "set-sc-150": {
+        "name": "Two-deck scalper",
+        "description": "Tracked two-deck scalper that removes fines and oversize before the primary jaw. Heavy grate and an undersize belt."
+      },
+      "set-cf-140": {
+        "name": "Closed-circuit cone and screen",
+        "description": "One chassis with a cone and a return screen. Oversize returns to the cone and the passing sizes leave classified."
+      },
+      "set-mj-90": {
+        "name": "Wheeled compact jaw",
+        "description": "Compact wheeled jaw for short faces and tight pads. Smaller primary set with a feed train and a belt."
+      },
+      "set-ph-220": {
+        "name": "Two-deck horizontal screen",
+        "description": "Tracked horizontal two-deck screen with elliptical motion, for finishing mid sizes at the end of the mobile circuit."
+      }
+    }
   }
 }

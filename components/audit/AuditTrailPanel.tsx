@@ -20,48 +20,55 @@ export function AuditTrailPanel() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const filterKey = `${filters.category}:${filters.severity}`;
+  const [pageFilterKey, setPageFilterKey] = useState(filterKey);
+  if (filterKey !== pageFilterKey) {
+    setPageFilterKey(filterKey);
+    setPage(1);
+    setLoading(true);
+    setError(null);
+  }
 
-  const load = useCallback(async () => {
+  const load = useCallback(() => {
     abortRef.current?.abort();
     const ac = new AbortController();
     abortRef.current = ac;
-    setLoading(true);
-    setError(null);
     const qs = new URLSearchParams({
       page: String(page),
       pageSize: "25",
       category: filters.category,
       severity: filters.severity,
     });
-    try {
-      const res = await fetch(`/api/dashboard/audit/logs?${qs}`, {
-        signal: ac.signal,
-        credentials: "same-origin",
-        headers: { Accept: "application/json" },
-      });
-      const json = (await res.json()) as { ok: boolean; data?: AuditTrailPage; error?: string };
-      if (!res.ok || !json.ok || !json.data) {
-        setError(json.error ?? "load_failed");
-        setData(null);
-        return;
-      }
-      setData(json.data);
-    } catch (e) {
-      if ((e as Error).name === "AbortError") return;
-      setError("load_failed");
-    } finally {
-      if (!ac.signal.aborted) setLoading(false);
-    }
+    return fetch(`/api/dashboard/audit/logs?${qs}`, {
+      signal: ac.signal,
+      credentials: "same-origin",
+      headers: { Accept: "application/json" },
+    }).then(
+      async (res) => {
+        const json = (await res.json()) as { ok: boolean; data?: AuditTrailPage; error?: string };
+        if (ac.signal.aborted) return;
+        if (!res.ok || !json.ok || !json.data) {
+          setError(json.error ?? "load_failed");
+          setData(null);
+          setLoading(false);
+          return;
+        }
+        setData(json.data);
+        setError(null);
+        setLoading(false);
+      },
+      (e) => {
+        if (ac.signal.aborted || (e as Error).name === "AbortError") return;
+        setError("load_failed");
+        setLoading(false);
+      },
+    );
   }, [filters.category, filters.severity, page]);
 
   useEffect(() => {
     void load();
     return () => abortRef.current?.abort();
   }, [load]);
-
-  useEffect(() => {
-    setPage(1);
-  }, [filters.category, filters.severity]);
 
   const rows: AuditLedgerEntry[] = data?.items ?? [];
   const criticalCount = rows.filter((r) => r.severity === "critical").length;
@@ -120,7 +127,11 @@ export function AuditTrailPanel() {
           </label>
           <button
             type="button"
-            onClick={() => void load()}
+            onClick={() => {
+              setLoading(true);
+              setError(null);
+              void load();
+            }}
             disabled={loading}
             className="inline-flex items-center gap-2 rounded-xl border border-white/12 bg-white/[0.06] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white/70 backdrop-blur-xl transition hover:border-cyan-400/30 hover:text-white disabled:opacity-50"
           >
@@ -148,7 +159,10 @@ export function AuditTrailPanel() {
             <button
               type="button"
               disabled={!data?.hasPrev || loading}
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              onClick={() => {
+                setLoading(true);
+                setPage((p) => Math.max(1, p - 1));
+              }}
               className="inline-flex items-center gap-1 rounded-xl border border-white/12 bg-white/[0.05] px-3 py-2 text-xs font-semibold uppercase tracking-wider text-white/70 backdrop-blur-xl transition hover:bg-white/[0.09] disabled:opacity-40"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden />
@@ -157,7 +171,10 @@ export function AuditTrailPanel() {
             <button
               type="button"
               disabled={!data?.hasNext || loading}
-              onClick={() => setPage((p) => p + 1)}
+              onClick={() => {
+                setLoading(true);
+                setPage((p) => p + 1);
+              }}
               className="inline-flex items-center gap-1 rounded-xl border border-white/12 bg-white/[0.05] px-3 py-2 text-xs font-semibold uppercase tracking-wider text-white/70 backdrop-blur-xl transition hover:bg-white/[0.09] disabled:opacity-40"
             >
               {t("nextPage")}

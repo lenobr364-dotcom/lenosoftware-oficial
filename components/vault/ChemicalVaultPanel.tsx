@@ -12,7 +12,7 @@ export function ChemicalVaultPanel() {
   const locale = useLocale();
   const [data, setData] = useState<VaultCatalogPayload | null>(null);
   const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null);
-  const [geoStatus, setGeoStatus] = useState<"idle" | "loading" | "ok" | "denied">("idle");
+  const [geoStatus, setGeoStatus] = useState<"idle" | "loading" | "ok" | "denied">("loading");
   const [loading, setLoading] = useState(true);
   const [lastBlock, setLastBlock] = useState<VaultDownloadBlockReason | null>(null);
 
@@ -32,27 +32,41 @@ export function ChemicalVaultPanel() {
     );
   }, []);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const params = new URLSearchParams({ locale });
-      if (coords) {
-        params.set("lat", String(coords.lat));
-        params.set("lng", String(coords.lng));
-      }
-      const res = await fetch(`/api/dashboard/vault/catalog?${params}`, { credentials: "include" });
-      const json = (await res.json()) as { ok: boolean; data: VaultCatalogPayload };
-      if (json.ok) setData(json.data);
-    } catch {
-      setData(null);
-    } finally {
-      setLoading(false);
+  const load = useCallback(() => {
+    const params = new URLSearchParams({ locale });
+    if (coords) {
+      params.set("lat", String(coords.lat));
+      params.set("lng", String(coords.lng));
     }
+    return fetch(`/api/dashboard/vault/catalog?${params}`, { credentials: "include" }).then(
+      async (res) => {
+        const json = (await res.json()) as { ok: boolean; data: VaultCatalogPayload };
+        if (json.ok) setData(json.data);
+        else setData(null);
+        setLoading(false);
+      },
+      () => {
+        setData(null);
+        setLoading(false);
+      },
+    );
   }, [coords, locale]);
 
   useEffect(() => {
-    requestGeo();
-  }, [requestGeo]);
+    if (typeof navigator === "undefined" || !navigator.geolocation) {
+      const id = window.setTimeout(() => setGeoStatus("denied"), 0);
+      return () => window.clearTimeout(id);
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setLoading(true);
+        setCoords({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+        setGeoStatus("ok");
+      },
+      () => setGeoStatus("denied"),
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 120_000 },
+    );
+  }, []);
 
   useEffect(() => {
     void load();
@@ -68,7 +82,10 @@ export function ChemicalVaultPanel() {
         </div>
         <button
           type="button"
-          onClick={() => void load()}
+          onClick={() => {
+            setLoading(true);
+            void load();
+          }}
           disabled={loading}
           className="nx-glass-nav-link inline-flex items-center gap-2 self-start"
         >

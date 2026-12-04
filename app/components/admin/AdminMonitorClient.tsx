@@ -2,7 +2,7 @@
 
 import { glassPanel, glassPanelDense, tableGlassBodyRow, tableGlassHeadRow, tableGlassWrap } from "@/lib/ui-glass";
 import { useTranslations } from "next-intl";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import { AdminBillingSnapshot } from "@/app/components/admin/AdminBillingSnapshot";
 import { FormulaAuditPanel } from "@/app/components/admin/FormulaAuditPanel";
@@ -31,6 +31,23 @@ type ActivityResponse = {
 
 const POLL_MS = 12_000;
 
+type AdminMonitorResult =
+  | { ok: true; summary: AdminSummaryPayload; activity: ActivityResponse }
+  | { ok: false };
+
+async function fetchAdminMonitor(): Promise<AdminMonitorResult> {
+  const [sRes, aRes] = await Promise.all([
+    fetch("/api/admin/summary", { cache: "no-store", credentials: "same-origin" }),
+    fetch("/api/admin/activity", { cache: "no-store", credentials: "same-origin" }),
+  ]);
+  if (!sRes.ok || !aRes.ok) return { ok: false };
+  const [summary, activity] = await Promise.all([
+    sRes.json() as Promise<AdminSummaryPayload>,
+    aRes.json() as Promise<ActivityResponse>,
+  ]);
+  return { ok: true, summary, activity };
+}
+
 export function AdminMonitorClient() {
   const t = useTranslations("Dashboard.adminMonitor");
   const [summary, setSummary] = useState<AdminSummaryPayload | null>(null);
@@ -38,33 +55,39 @@ export function AdminMonitorClient() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const load = useCallback(async () => {
-    setError(null);
-    try {
-      const [sRes, aRes] = await Promise.all([
-        fetch("/api/admin/summary", { cache: "no-store", credentials: "same-origin" }),
-        fetch("/api/admin/activity", { cache: "no-store", credentials: "same-origin" }),
-      ]);
-      if (!sRes.ok || !aRes.ok) {
+  useEffect(() => {
+    let cancelled = false;
+    const apply = (result: AdminMonitorResult) => {
+      if (cancelled) return;
+      if (!result.ok) {
         setError(t("loadError"));
         setLoading(false);
         return;
       }
-      const [sJson, aJson] = await Promise.all([sRes.json() as Promise<AdminSummaryPayload>, aRes.json() as Promise<ActivityResponse>]);
-      setSummary(sJson);
-      setActivity(aJson);
-    } catch {
-      setError(t("loadError"));
-    } finally {
+      setSummary(result.summary);
+      setActivity(result.activity);
+      setError(null);
       setLoading(false);
-    }
+    };
+    void fetchAdminMonitor().then(apply, () => {
+      if (!cancelled) {
+        setError(t("loadError"));
+        setLoading(false);
+      }
+    });
+    const id = window.setInterval(() => {
+      void fetchAdminMonitor().then(apply, () => {
+        if (!cancelled) {
+          setError(t("loadError"));
+          setLoading(false);
+        }
+      });
+    }, POLL_MS);
+    return () => {
+      cancelled = true;
+      window.clearInterval(id);
+    };
   }, [t]);
-
-  useEffect(() => {
-    void load();
-    const id = window.setInterval(() => void load(), POLL_MS);
-    return () => window.clearInterval(id);
-  }, [load]);
 
   const pulseLabel = useMemo(() => {
     const n = summary?.licensePulseLast24h ?? 0;

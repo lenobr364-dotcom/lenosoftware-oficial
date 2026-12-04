@@ -710,7 +710,10 @@
     "homeQuickCompliance": "अनुपालन और प्रमाणपत्र",
     "homeQuickComplianceDesc": "SHA-256 अनुपालन प्रमाणपत्र जारी करें और ऑडिट लेजर निर्यात करें (CSV/JSON)।",
     "homeQuickDigitalLab": "डिजिटल प्रयोगशाला",
-    "homeQuickDigitalLabDesc": "Lumen Nexus ग्लास वर्कबेंच — इन्वेंटरी, फ़ॉर्मुलेशन कैनवास और उन्नत नियंत्रण।"
+    "homeQuickDigitalLabDesc": "Lumen Nexus ग्लास वर्कबेंच — इन्वेंटरी, फ़ॉर्मुलेशन कैनवास और उन्नत नियंत्रण।",
+    "sidebarSectionBritagrid": "BritaGrid",
+    "sidebarNavBritagrid": "BritaGrid",
+    "sidebarNavFrota": "मोबाइल बेड़ा"
   },
   "LanguageSelector": {
     "selectRegion": "क्षेत्र चुनें"
@@ -1710,7 +1713,10 @@
     "ctaEnter": "वॉल्ट खोलें",
     "ctaCatalog": "कैटलॉग देखें",
     "footerCopyright": "© {year} Leno.Software",
-    "footerStatus": "Barra do Garças · MT"
+    "footerStatus": "Barra do Garças · MT",
+    "productNavAria": "Leno.Software उत्पाद",
+    "navBritagrid": "BritaGrid",
+    "navFrota": "मोबाइल बेड़ा"
   },
   "Catalog": {
     "eyebrow": "तकनीकी कैटलॉग",
@@ -1744,5 +1750,93 @@
     "readyVolume": "तैयार आयतन",
     "costPerLiter": "प्रति तैयार लीटर लागत",
     "savings": "वर्तमान लागत से अंतर"
+  },
+  "Britagrid": {
+    "metaTitleHub": "BritaGrid — मोबाइल क्रशिंग और स्क्रीनिंग | Leno.Software",
+    "metaDescriptionHub": "Leno.Software का BritaGrid मोबाइल क्रशिंग और स्क्रीनिंग सेट दिखाता है। सीधा संपर्क प्लेटफ़ॉर्म के अंदर बंद रहता है।",
+    "metaTitleFrota": "मोबाइल बेड़ा — क्रशिंग और स्क्रीनिंग | Leno.Software",
+    "metaDescriptionFrota": "Leno.Software के अंतर्गत मोबाइल जॉ, कोन और इम्पैक्ट क्रशर तथा स्क्रीन और स्कैल्पर की सूची।",
+    "brandLine": "BritaGrid · Leno.Software",
+    "navAria": "BritaGrid नेविगेशन",
+    "navHome": "होम",
+    "navHub": "BritaGrid",
+    "navFrota": "बेड़ा",
+    "hubEyebrow": "मोबाइल क्रशिंग और स्क्रीनिंग",
+    "hubTitle": "सेट जो फ्रंट के साथ चलते हैं",
+    "hubLead": "BritaGrid, Leno.Software की मोबाइल क्रशिंग और स्क्रीनिंग सतह है। हर कार्ड एक वास्तविक सेट है, ट्रैक या पहियों पर, सर्किट, क्षमता और स्थिति के साथ। सीधा संपर्क प्लेटफ़ॉर्म में रहता है।",
+    "hubCta": "बेड़ा खोलें",
+    "frotaEyebrow": "बेड़े की सूची",
+    "frotaTitle": "मोबाइल क्रशिंग और स्क्रीनिंग सेट",
+    "frotaLead": "जॉ, कोन, इम्पैक्ट, बंद सर्किट, स्कैल्पर और स्क्रीन। मोबाइल सेट के रूप में प्रकाशित। रिलीज़ तक ऑपरेटर Leno.Software के नाम से दिखता है।",
+    "frotaCta": "BritaGrid पर वापस",
+    "statSets": "सेट",
+    "statCrushing": "क्रशिंग",
+    "statScreening": "स्क्रीनिंग",
+    "empty": "अभी कोई मोबाइल सेट प्रकाशित नहीं है।",
+    "capacity": "क्षमता",
+    "capacityValue": "{value} t/h",
+    "circuit": "सर्किट",
+    "hourReference": "घंटे का संदर्भ",
+    "operator": "ऑपरेटर",
+    "contactLockedTitle": "संपर्क बंद",
+    "contactLockedBody": "फ़ोन, WhatsApp, ईमेल, प्रोफ़ाइल और बाहरी लिंक छिपे रहते हैं। Leno.Software उन्हें इस स्क्रीन पर नहीं खोलता।",
+    "status_disponivel": "उपलब्ध",
+    "status_reservado": "आरक्षित",
+    "status_em_operacao": "संचालन में",
+    "status_operacional": "परिचालन",
+    "status_alerta": "चेतावनी",
+    "status_em_manutencao": "रखरखाव में",
+    "types": {
+      "britador_mandibulas": "ट्रैक जॉ क्रशर",
+      "britador_conico": "ट्रैक कोन क्रशर",
+      "britador_impacto": "ट्रैक इम्पैक्ट क्रशर",
+      "peneira_inclinada": "झुकी स्क्रीन",
+      "scalper": "स्कैल्पर",
+      "conjunto_fechado": "बंद सर्किट सेट",
+      "britador_mandibulas_compacto": "पहियों पर कॉम्पैक्ट जॉ",
+      "peneira_horizontal": "क्षैतिज स्क्रीन"
+    },
+    "regions": {
+      "circuito_primario": "प्राथमिक सर्किट",
+      "circuito_secundario": "द्वितीयक सर्किट",
+      "circuito_terciario": "तृतीयक सर्किट",
+      "classificacao": "वर्गीकरण",
+      "pre_classificacao": "पूर्व-स्क्रीनिंग",
+      "circuito_fechado": "बंद सर्किट"
+    },
+    "sets": {
+      "set-mj-250": {
+        "name": "ट्रैक जॉ क्रशर",
+        "description": "एग्रीगेट की प्राथमिक क्रशिंग के लिए ट्रैक जॉ। चौड़ी फीड, डीजल-हाइड्रोलिक ड्राइव और उत्पाद बेल्ट। मोबाइल सेट, स्थिर प्लांट नहीं।"
+      },
+      "set-mc-180": {
+        "name": "ट्रैक कोन क्रशर",
+        "description": "द्वितीयक कमी के लिए मध्यम चैंबर का कोन, ट्रैक पर। हाइड्रोलिक सेटिंग और उत्पाद बेल्ट।"
+      },
+      "set-mi-160": {
+        "name": "ट्रैक क्षैतिज इम्पैक्ट क्रशर",
+        "description": "तृतीयक आकार और कंक्रीट या चट्टान की रीसाइक्लिंग के लिए ट्रैक पर क्षैतिज इम्पैक्टर। समायोज्य पर्दा।"
+      },
+      "set-ps-320": {
+        "name": "तीन डेक की झुकी स्क्रीन",
+        "description": "तीन डेक की झुकी स्क्रीन, ट्रैक पर। उत्पाद को तीन आकारों में बाँटती है, पैदल मार्ग और शूट के साथ।"
+      },
+      "set-sc-150": {
+        "name": "दो डेक का स्कैल्पर",
+        "description": "प्राथमिक जॉ से पहले फाइन और बड़े टुकड़े अलग करने वाला दो डेक स्कैल्पर, ट्रैक पर। मजबूत ग्रेट और अंडरसाइज बेल्ट।"
+      },
+      "set-cf-140": {
+        "name": "बंद सर्किट कोन और स्क्रीन",
+        "description": "एक चेसिस पर कोन और रिटर्न स्क्रीन। ओवरसाइज कोन में लौटता है और पास होने वाला माल वर्गीकृत निकलता है।"
+      },
+      "set-mj-90": {
+        "name": "पहियों पर कॉम्पैक्ट जॉ",
+        "description": "छोटी फ्रंट और तंग जगह के लिए पहियों पर कॉम्पैक्ट जॉ। छोटा प्राथमिक सेट, फीड और बेल्ट के साथ।"
+      },
+      "set-ph-220": {
+        "name": "दो डेक की क्षैतिज स्क्रीन",
+        "description": "ट्रैक पर दो डेक की क्षैतिज स्क्रीन, अंडाकार गति के साथ, मध्यम आकार की फिनिशिंग के लिए।"
+      }
+    }
   }
 }

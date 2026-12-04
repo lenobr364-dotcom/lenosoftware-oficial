@@ -6,7 +6,7 @@ import { LicenseeOnboardingTour } from "@/app/components/onboarding/LicenseeOnbo
 import { Link } from "@/i18n/navigation";
 import { AdminAlertPoller } from "@/app/components/admin/AdminAlertPoller";
 import { SimulatorQuickFab } from "@/components/simulator/SimulatorQuickFab";
-import { Award, BarChart3, Beaker, BookOpen, Cpu, FileText, FlaskConical, LifeBuoy, Lock, Map, Plug, Scale, ScrollText, Shield, Ship, Sparkles, UserRound, UsersRound, Zap } from "lucide-react";
+import { Award, BarChart3, Beaker, BookOpen, Cpu, FileText, FlaskConical, Gem, Layers, LifeBuoy, Lock, Map, Plug, Scale, ScrollText, Shield, Ship, Sparkles, UserRound, UsersRound, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -269,6 +269,19 @@ export function DashboardRestrictedLayout({ locale, children }: { locale: string
             </span>
             <span className="leading-snug">{t("sidebarNavSimulationHub")}</span>
           </Link>
+          <NavSectionLabel>{t("sidebarSectionBritagrid")}</NavSectionLabel>
+          <Link href="/britagrid" className={navBtnClass(false)}>
+            <span className={iconWrap(false)} aria-hidden>
+              <Gem className="h-[1.125rem] w-[1.125rem] stroke-[1.75]" />
+            </span>
+            <span className="leading-snug">{t("sidebarNavBritagrid")}</span>
+          </Link>
+          <Link href="/frota" className={navBtnClass(false)}>
+            <span className={iconWrap(false)} aria-hidden>
+              <Layers className="h-[1.125rem] w-[1.125rem] stroke-[1.75]" />
+            </span>
+            <span className="leading-snug">{t("sidebarNavFrota")}</span>
+          </Link>
           <NavSectionLabel>{t("sidebarSectionOperations")}</NavSectionLabel>
           <Link
             href="/dashboard/admin-monitor"
@@ -357,6 +370,14 @@ export function DashboardRestrictedLayout({ locale, children }: { locale: string
 
       <nav className={mobileBar} aria-label={t("sidebarMobileNavAria")}>
         <div className="mx-auto flex w-full max-w-4xl flex-nowrap items-stretch gap-0.5 overflow-x-auto px-1 pb-0.5 [-webkit-overflow-scrolling:touch]">
+          <Link href="/britagrid" className={`${mobileLink(false)} min-w-[4.25rem] shrink-0`}>
+            <Gem className="h-4 w-4 shrink-0 stroke-[1.75]" aria-hidden />
+            <span className="line-clamp-2 text-center">{t("sidebarNavBritagrid")}</span>
+          </Link>
+          <Link href="/frota" className={`${mobileLink(false)} min-w-[4.25rem] shrink-0`}>
+            <Layers className="h-4 w-4 shrink-0 stroke-[1.75]" aria-hidden />
+            <span className="line-clamp-2 text-center">{t("sidebarNavFrota")}</span>
+          </Link>
           <Link href="/dashboard" className={`${mobileLink(isVault)} min-w-[4.25rem] shrink-0`} aria-current={isVault ? "page" : undefined}>
             <FlaskConical className="h-4 w-4 shrink-0 stroke-[1.75]" aria-hidden />
             <span className="line-clamp-2 text-center">{t("sidebarNavVault")}</span>

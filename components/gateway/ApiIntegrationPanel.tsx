@@ -30,17 +30,18 @@ export function ApiIntegrationPanel() {
   const [mintedSecret, setMintedSecret] = useState<string | null>(null);
   const [docFilter, setDocFilter] = useState("");
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const payload = await fetchDashboard();
-      setData(payload);
-    } catch {
-      setError(t("loadError"));
-    } finally {
-      setLoading(false);
-    }
+  const load = useCallback(() => {
+    return fetchDashboard().then(
+      (payload) => {
+        setData(payload);
+        setError(null);
+        setLoading(false);
+      },
+      () => {
+        setError(t("loadError"));
+        setLoading(false);
+      },
+    );
   }, [t]);
 
   useEffect(() => {
@@ -105,7 +106,11 @@ export function ApiIntegrationPanel() {
         </div>
         <button
           type="button"
-          onClick={() => void load()}
+          onClick={() => {
+            setLoading(true);
+            setError(null);
+            void load();
+          }}
           disabled={loading}
           className="nx-glass-nav-link inline-flex items-center gap-2 self-start"
         >

@@ -22,42 +22,70 @@ export function FormulaAuditPanel() {
   const [actor, setActor] = useState("");
   const [formulaId, setFormulaId] = useState("");
   const [entries, setEntries] = useState<FormulaAuditApiEntry[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    setError(null);
-    setLoading(true);
-    try {
-      const p = new URLSearchParams();
-      if (from.trim()) p.set("from", from.trim());
-      if (to.trim()) p.set("to", to.trim());
-      if (actor.trim()) p.set("actor", actor.trim());
-      if (formulaId.trim()) p.set("formulaId", formulaId.trim());
-      const qs = p.toString();
-      const res = await fetch(`/api/admin/formula-audit${qs ? `?${qs}` : ""}`, {
-        credentials: "same-origin",
-        cache: "no-store",
-      });
-      if (!res.ok) {
+  const load = useCallback(() => {
+    const p = new URLSearchParams();
+    if (from.trim()) p.set("from", from.trim());
+    if (to.trim()) p.set("to", to.trim());
+    if (actor.trim()) p.set("actor", actor.trim());
+    if (formulaId.trim()) p.set("formulaId", formulaId.trim());
+    const qs = p.toString();
+    return fetch(`/api/admin/formula-audit${qs ? `?${qs}` : ""}`, {
+      credentials: "same-origin",
+      cache: "no-store",
+    }).then(
+      async (res) => {
+        if (!res.ok) {
+          setError(t("loadError"));
+          setEntries([]);
+          setLoading(false);
+          return;
+        }
+        const j = (await res.json()) as { ok?: boolean; entries?: FormulaAuditApiEntry[] };
+        setEntries(Array.isArray(j.entries) ? j.entries : []);
+        setError(null);
+        setLoading(false);
+      },
+      () => {
         setError(t("loadError"));
         setEntries([]);
-        return;
-      }
-      const j = (await res.json()) as { ok?: boolean; entries?: FormulaAuditApiEntry[] };
-      setEntries(Array.isArray(j.entries) ? j.entries : []);
-    } catch {
-      setError(t("loadError"));
-      setEntries([]);
-    } finally {
-      setLoading(false);
-    }
+        setLoading(false);
+      },
+    );
   }, [from, to, actor, formulaId, t]);
 
   useEffect(() => {
-    void load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- filters apply on button; initial load uses default state
-  }, []);
+    let cancelled = false;
+    void fetch("/api/admin/formula-audit", {
+      credentials: "same-origin",
+      cache: "no-store",
+    }).then(
+      async (res) => {
+        if (cancelled) return;
+        if (!res.ok) {
+          setError(t("loadError"));
+          setEntries([]);
+          setLoading(false);
+          return;
+        }
+        const j = (await res.json()) as { ok?: boolean; entries?: FormulaAuditApiEntry[] };
+        setEntries(Array.isArray(j.entries) ? j.entries : []);
+        setError(null);
+        setLoading(false);
+      },
+      () => {
+        if (cancelled) return;
+        setError(t("loadError"));
+        setEntries([]);
+        setLoading(false);
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [t]);
 
   return (
     <section className={`space-y-4 p-6 ${glassPanelDense}`}>
@@ -106,7 +134,11 @@ export function FormulaAuditPanel() {
         </label>
         <button
           type="button"
-          onClick={() => void load()}
+          onClick={() => {
+            setLoading(true);
+            setError(null);
+            void load();
+          }}
           disabled={loading}
           className="rounded-full border border-violet-500/35 bg-violet-500/15 px-4 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-violet-100 transition hover:bg-violet-500/25 disabled:opacity-50"
         >

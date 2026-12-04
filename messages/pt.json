@@ -710,7 +710,10 @@
     "homeQuickCompliance": "Conformidade e certificados",
     "homeQuickComplianceDesc": "Gere certificados de conformidade SHA-256 e exporte o ledger de auditoria (CSV/JSON).",
     "homeQuickDigitalLab": "Laboratório Digital",
-    "homeQuickDigitalLabDesc": "Workbench Lumen Nexus em glass — inventário, canvas de formulação e controles avançados."
+    "homeQuickDigitalLabDesc": "Workbench Lumen Nexus em glass — inventário, canvas de formulação e controles avançados.",
+    "sidebarSectionBritagrid": "BritaGrid",
+    "sidebarNavBritagrid": "BritaGrid",
+    "sidebarNavFrota": "Frota móvel"
   },
   "LanguageSelector": {
     "selectRegion": "Selecionar Região"
@@ -1710,7 +1713,10 @@
     "ctaEnter": "Acessar o cofre",
     "ctaCatalog": "Ver o catálogo",
     "footerCopyright": "© {year} Leno.Software",
-    "footerStatus": "Barra do Garças · MT"
+    "footerStatus": "Barra do Garças · MT",
+    "productNavAria": "Produtos Leno.Software",
+    "navBritagrid": "BritaGrid",
+    "navFrota": "Frota móvel"
   },
   "Catalog": {
     "eyebrow": "Catálogo técnico",
@@ -1744,5 +1750,93 @@
     "readyVolume": "Volume pronto",
     "costPerLiter": "Custo por litro pronto",
     "savings": "Diferença frente ao custo atual"
+  },
+  "Britagrid": {
+    "metaTitleHub": "BritaGrid — britagem e peneiramento móvel | Leno.Software",
+    "metaDescriptionHub": "BritaGrid, da Leno.Software, lista conjuntos móveis de britagem e peneiramento. O contato direto permanece bloqueado na plataforma.",
+    "metaTitleFrota": "Frota móvel — britagem e peneiramento | Leno.Software",
+    "metaDescriptionFrota": "Catálogo de britadores de mandíbulas, cônicos e de impacto, peneiras e scalpers móveis sob a Leno.Software.",
+    "brandLine": "BritaGrid · Leno.Software",
+    "navAria": "Navegação BritaGrid",
+    "navHome": "Início",
+    "navHub": "BritaGrid",
+    "navFrota": "Frota",
+    "hubEyebrow": "Britagem e peneiramento móvel",
+    "hubTitle": "Conjuntos que acompanham a frente",
+    "hubLead": "BritaGrid é a superfície Leno.Software para britagem e peneiramento móvel. Cada ficha é um conjunto real, sobre esteiras ou rodas, com circuito, capacidade e estado. O contato direto fica na plataforma.",
+    "hubCta": "Abrir a frota",
+    "frotaEyebrow": "Catálogo da frota",
+    "frotaTitle": "Conjuntos móveis de britagem e peneiramento",
+    "frotaLead": "Mandíbulas, cônicos, impacto, conjunto fechado, scalper e peneiras. Publicados como conjuntos móveis. O operador aparece como Leno.Software até a liberação.",
+    "frotaCta": "Voltar ao BritaGrid",
+    "statSets": "Conjuntos",
+    "statCrushing": "Britagem",
+    "statScreening": "Peneiramento",
+    "empty": "Nenhum conjunto móvel está publicado agora.",
+    "capacity": "Capacidade",
+    "capacityValue": "{value} t/h",
+    "circuit": "Circuito",
+    "hourReference": "Referência horária",
+    "operator": "Operador",
+    "contactLockedTitle": "Contato bloqueado",
+    "contactLockedBody": "Telefone, WhatsApp, e-mail, perfis e links externos permanecem ocultos. A Leno.Software não os libera nesta tela.",
+    "status_disponivel": "Disponível",
+    "status_reservado": "Reservado",
+    "status_em_operacao": "Em operação",
+    "status_operacional": "Operacional",
+    "status_alerta": "Alerta",
+    "status_em_manutencao": "Em manutenção",
+    "types": {
+      "britador_mandibulas": "Mandíbulas sobre esteiras",
+      "britador_conico": "Cônico sobre esteiras",
+      "britador_impacto": "Impacto sobre esteiras",
+      "peneira_inclinada": "Peneira inclinada",
+      "scalper": "Scalper",
+      "conjunto_fechado": "Conjunto em circuito fechado",
+      "britador_mandibulas_compacto": "Mandíbulas compacto sobre rodas",
+      "peneira_horizontal": "Peneira horizontal"
+    },
+    "regions": {
+      "circuito_primario": "Circuito primário",
+      "circuito_secundario": "Circuito secundário",
+      "circuito_terciario": "Circuito terciário",
+      "classificacao": "Classificação",
+      "pre_classificacao": "Pré-classificação",
+      "circuito_fechado": "Circuito fechado"
+    },
+    "sets": {
+      "set-mj-250": {
+        "name": "Conjunto móvel de mandíbulas",
+        "description": "Britador de mandíbulas sobre esteiras para britagem primária. Alimentação larga, acionamento diesel-hidráulico e correia de produto. Conjunto móvel, sem planta fixa."
+      },
+      "set-mc-180": {
+        "name": "Britador cônico sobre esteiras",
+        "description": "Cônico de câmara média sobre esteiras para a redução secundária. Abertura hidráulica e correia de produto."
+      },
+      "set-mi-160": {
+        "name": "Britador de impacto horizontal móvel",
+        "description": "Impactador horizontal sobre esteiras para cubicidade no terciário e para reciclagem de concreto e rocha. Cortina ajustável."
+      },
+      "set-ps-320": {
+        "name": "Peneira inclinada de três decks",
+        "description": "Peneira vibratória inclinada de três decks sobre esteiras. Separa o produto em três frações, com passarela e chutes."
+      },
+      "set-sc-150": {
+        "name": "Scalper móvel de dois decks",
+        "description": "Scalper de dois decks sobre esteiras para tirar finos e blocos antes do primário. Grelha reforçada e correia de passante."
+      },
+      "set-cf-140": {
+        "name": "Conjunto fechado cônico com retorno",
+        "description": "Chassi único com cônico e peneira de retorno. O retido volta ao cônico e o passante sai classificado."
+      },
+      "set-mj-90": {
+        "name": "Mandíbulas compacto sobre rodas",
+        "description": "Mandíbulas compacto sobre rodas para frentes curtas e praças apertadas. Primário menor, com alimentação e correia."
+      },
+      "set-ph-220": {
+        "name": "Peneira horizontal de dois decks",
+        "description": "Peneira horizontal de dois decks sobre esteiras, movimento elíptico, para acabamento das frações médias."
+      }
+    }
   }
 }

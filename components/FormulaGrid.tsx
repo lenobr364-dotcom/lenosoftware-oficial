@@ -65,8 +65,38 @@ export default function FormulaGrid({ lazy = false, initialFormulas = [] }: Prop
 
   useEffect(() => {
     if (!lazy) return;
-    void fetchPage(null, false);
-  }, [lazy, fetchPage]);
+    let cancelled = false;
+    const qs = new URLSearchParams({ limit: "24" });
+    void fetch(`/api/catalog/formulas-dashboard?${qs.toString()}`, { credentials: "include" }).then(
+      async (r) => {
+        const j = (await r.json()) as {
+          ok?: boolean;
+          formulas?: Formula[];
+          nextCursor?: string | null;
+          error?: string;
+        };
+        if (cancelled) return;
+        if (!r.ok || !j.ok || !Array.isArray(j.formulas)) {
+          setLoadError(j.error ?? "fetch_failed");
+          setLoading(false);
+          return;
+        }
+        setItems(j.formulas);
+        setCursor(j.nextCursor ?? null);
+        setHasMore(Boolean(j.nextCursor));
+        setLoadError(null);
+        setLoading(false);
+      },
+      () => {
+        if (cancelled) return;
+        setLoadError("fetch_failed");
+        setLoading(false);
+      },
+    );
+    return () => {
+      cancelled = true;
+    };
+  }, [lazy]);
 
   useEffect(() => {
     if (!lazy || !hasMore || loading) return;

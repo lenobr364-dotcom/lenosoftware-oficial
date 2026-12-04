@@ -40,21 +40,24 @@ export function LiveOperationsMap() {
   const [uploading, setUploading] = useState(false);
   const [visibleKinds, setVisibleKinds] = useState<Set<MapPointKind>>(() => new Set(ALL_KINDS));
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      await fetch("/api/nexus/lab/hq/attest", {
-        method: "POST",
-        credentials: "include",
-      }).catch(() => undefined);
-      const payload = await fetchMap(locale);
-      setData(payload);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "fetch_failed");
-    } finally {
-      setLoading(false);
-    }
+  const load = useCallback(() => {
+    return fetch("/api/nexus/lab/hq/attest", {
+      method: "POST",
+      credentials: "include",
+    })
+      .catch(() => undefined)
+      .then(() => fetchMap(locale))
+      .then(
+        (payload) => {
+          setData(payload);
+          setError(null);
+          setLoading(false);
+        },
+        (err) => {
+          setError(err instanceof Error ? err.message : "fetch_failed");
+          setLoading(false);
+        },
+      );
   }, [locale]);
 
   useEffect(() => {
@@ -110,7 +113,15 @@ export function LiveOperationsMap() {
             subtitle={t("subtitle")}
           />
           <div className="flex flex-wrap gap-2">
-            <GlassButton variant="ghost" onClick={() => void load()} disabled={loading}>
+            <GlassButton
+              variant="ghost"
+              onClick={() => {
+                setLoading(true);
+                setError(null);
+                void load();
+              }}
+              disabled={loading}
+            >
               <RefreshCw className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`} aria-hidden />
               {t("refresh")}
             </GlassButton>

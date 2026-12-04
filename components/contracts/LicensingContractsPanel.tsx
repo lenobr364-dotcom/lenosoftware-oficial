@@ -33,21 +33,22 @@ export function LicensingContractsPanel() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const payload = await fetchContracts(locale);
-      setData(payload);
-      setSelected((prev) => {
-        if (!prev) return payload.contracts[0] ?? null;
-        return payload.contracts.find((c) => c.id === prev.id && c.kind === prev.kind) ?? payload.contracts[0] ?? null;
-      });
-    } catch {
-      setError(t("loadError"));
-    } finally {
-      setLoading(false);
-    }
+  const load = useCallback(() => {
+    return fetchContracts(locale).then(
+      (payload) => {
+        setData(payload);
+        setSelected((prev) => {
+          if (!prev) return payload.contracts[0] ?? null;
+          return payload.contracts.find((c) => c.id === prev.id && c.kind === prev.kind) ?? payload.contracts[0] ?? null;
+        });
+        setError(null);
+        setLoading(false);
+      },
+      () => {
+        setError(t("loadError"));
+        setLoading(false);
+      },
+    );
   }, [locale, t]);
 
   useEffect(() => {
@@ -131,7 +132,11 @@ export function LicensingContractsPanel() {
         </div>
         <button
           type="button"
-          onClick={() => void load()}
+          onClick={() => {
+            setLoading(true);
+            setError(null);
+            void load();
+          }}
           disabled={loading}
           className="nx-glass-nav-link inline-flex items-center gap-2 self-start"
         >

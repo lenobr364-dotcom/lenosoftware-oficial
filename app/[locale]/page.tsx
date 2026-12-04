@@ -51,7 +51,23 @@ export default async function Home({ params, searchParams }: HomeProps) {
           <p className="text-xs uppercase tracking-[0.32em] text-[#10B981]">ChemVault Global</p>
           <LenoSeal className="mt-2" />
         </div>
-        <LocaleSwitch />
+        <div className="flex flex-wrap items-center gap-3">
+          <nav className="flex flex-wrap items-center gap-2" aria-label={t("productNavAria")}>
+            <Link
+              href="/britagrid"
+              className="rounded-full border border-[#D4AF37]/40 px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[#D4AF37] transition hover:border-[#D4AF37]"
+            >
+              {t("navBritagrid")}
+            </Link>
+            <Link
+              href="/frota"
+              className="rounded-full border border-[#10B981]/40 px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[#10B981] transition hover:border-[#10B981]"
+            >
+              {t("navFrota")}
+            </Link>
+          </nav>
+          <LocaleSwitch />
+        </div>
       </header>
 
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-16 px-6 pb-20">

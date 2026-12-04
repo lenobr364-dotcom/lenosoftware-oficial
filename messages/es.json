@@ -710,7 +710,10 @@
         "colAfter": "After (preview)"
       }
     },
-    "executiveLogout": "Logout"
+    "executiveLogout": "Logout",
+    "sidebarSectionBritagrid": "BritaGrid",
+    "sidebarNavBritagrid": "BritaGrid",
+    "sidebarNavFrota": "Flota móvil"
   },
   "LanguageSelector": {
     "selectRegion": "Select Region"
@@ -1710,7 +1713,10 @@
     "ctaEnter": "Entrar a la bóveda",
     "ctaCatalog": "Ver el catálogo",
     "footerCopyright": "© {year} Leno.Software",
-    "footerStatus": "Barra do Garças · MT"
+    "footerStatus": "Barra do Garças · MT",
+    "productNavAria": "Productos Leno.Software",
+    "navBritagrid": "BritaGrid",
+    "navFrota": "Flota móvil"
   },
   "Catalog": {
     "eyebrow": "Catálogo técnico",
@@ -1744,5 +1750,93 @@
     "readyVolume": "Volumen listo",
     "costPerLiter": "Costo por litro listo",
     "savings": "Diferencia frente al costo actual"
+  },
+  "Britagrid": {
+    "metaTitleHub": "BritaGrid — trituración y cribado móvil | Leno.Software",
+    "metaDescriptionHub": "BritaGrid, de Leno.Software, lista conjuntos móviles de trituración y cribado. El contacto directo sigue bloqueado en la plataforma.",
+    "metaTitleFrota": "Flota móvil — trituración y cribado | Leno.Software",
+    "metaDescriptionFrota": "Catálogo de trituradoras de mandíbulas, conos e impacto, cribas y scalpers móviles bajo Leno.Software.",
+    "brandLine": "BritaGrid · Leno.Software",
+    "navAria": "Navegación BritaGrid",
+    "navHome": "Inicio",
+    "navHub": "BritaGrid",
+    "navFrota": "Flota",
+    "hubEyebrow": "Trituración y cribado móvil",
+    "hubTitle": "Conjuntos que siguen al frente",
+    "hubLead": "BritaGrid es la superficie Leno.Software para trituración y cribado móvil. Cada ficha es un conjunto real, sobre orugas o ruedas, con circuito, capacidad y estado. El contacto directo permanece en la plataforma.",
+    "hubCta": "Abrir la flota",
+    "frotaEyebrow": "Catálogo de la flota",
+    "frotaTitle": "Conjuntos móviles de trituración y cribado",
+    "frotaLead": "Mandíbulas, conos, impacto, circuito cerrado, scalper y cribas. Publicados como conjuntos móviles. El operador figura como Leno.Software hasta la liberación.",
+    "frotaCta": "Volver a BritaGrid",
+    "statSets": "Conjuntos",
+    "statCrushing": "Trituración",
+    "statScreening": "Cribado",
+    "empty": "Ningún conjunto móvil está publicado ahora.",
+    "capacity": "Capacidad",
+    "capacityValue": "{value} t/h",
+    "circuit": "Circuito",
+    "hourReference": "Referencia horaria",
+    "operator": "Operador",
+    "contactLockedTitle": "Contacto bloqueado",
+    "contactLockedBody": "Teléfono, WhatsApp, correo, perfiles y enlaces externos siguen ocultos. Leno.Software no los libera en esta pantalla.",
+    "status_disponivel": "Disponible",
+    "status_reservado": "Reservado",
+    "status_em_operacao": "En operación",
+    "status_operacional": "Operativo",
+    "status_alerta": "Alerta",
+    "status_em_manutencao": "En mantenimiento",
+    "types": {
+      "britador_mandibulas": "Mandíbulas sobre orugas",
+      "britador_conico": "Cono sobre orugas",
+      "britador_impacto": "Impacto sobre orugas",
+      "peneira_inclinada": "Criba inclinada",
+      "scalper": "Scalper",
+      "conjunto_fechado": "Conjunto en circuito cerrado",
+      "britador_mandibulas_compacto": "Mandíbulas compactas sobre ruedas",
+      "peneira_horizontal": "Criba horizontal"
+    },
+    "regions": {
+      "circuito_primario": "Circuito primario",
+      "circuito_secundario": "Circuito secundario",
+      "circuito_terciario": "Circuito terciario",
+      "classificacao": "Clasificación",
+      "pre_classificacao": "Preclasificación",
+      "circuito_fechado": "Circuito cerrado"
+    },
+    "sets": {
+      "set-mj-250": {
+        "name": "Conjunto móvil de mandíbulas",
+        "description": "Trituradora de mandíbulas sobre orugas para trituración primaria. Alimentación ancha, accionamiento diésel-hidráulico y cinta de producto. Conjunto móvil, sin planta fija."
+      },
+      "set-mc-180": {
+        "name": "Cono sobre orugas",
+        "description": "Cono de cámara media sobre orugas para la reducción secundaria. Ajuste hidráulico y cinta de producto."
+      },
+      "set-mi-160": {
+        "name": "Impacto horizontal móvil",
+        "description": "Impactador horizontal sobre orugas para cubicidad en el terciario y para reciclaje de hormigón y roca. Cortina ajustable."
+      },
+      "set-ps-320": {
+        "name": "Criba inclinada de tres pisos",
+        "description": "Criba inclinada de tres pisos sobre orugas. Separa el producto en tres fracciones, con pasarela y tolvas."
+      },
+      "set-sc-150": {
+        "name": "Scalper móvil de dos pisos",
+        "description": "Scalper de dos pisos sobre orugas para retirar finos y bloques antes del primario. Parrilla reforzada y cinta de pasante."
+      },
+      "set-cf-140": {
+        "name": "Conjunto cerrado de cono con retorno",
+        "description": "Un chasis con cono y criba de retorno. El retenido vuelve al cono y el pasante sale clasificado."
+      },
+      "set-mj-90": {
+        "name": "Mandíbulas compactas sobre ruedas",
+        "description": "Mandíbulas compactas sobre ruedas para frentes cortos y plataformas estrechas. Primario menor, con alimentación y cinta."
+      },
+      "set-ph-220": {
+        "name": "Criba horizontal de dos pisos",
+        "description": "Criba horizontal de dos pisos sobre orugas, movimiento elíptico, para el acabado de las fracciones medias."
+      }
+    }
   }
 }

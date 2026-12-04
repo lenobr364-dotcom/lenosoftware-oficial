@@ -27,27 +27,29 @@ export function CompliancePanel() {
   const [certificate, setCertificate] = useState<ComplianceCertificatePayload | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
-  const load = useCallback(async () => {
+  const load = useCallback(() => {
     abortRef.current?.abort();
     const ac = new AbortController();
     abortRef.current = ac;
-    setLoading(true);
-    setError(null);
-    try {
-      const json = await fetchComplianceLicenses({ page, pageSize: 20 });
-      if (ac.signal.aborted) return;
-      if (!json.ok || !("data" in json)) {
+    return fetchComplianceLicenses({ page, pageSize: 20 }).then(
+      (json) => {
+        if (ac.signal.aborted) return;
+        if (!json.ok || !("data" in json)) {
+          setError(t("loadError"));
+          setData(null);
+          setLoading(false);
+          return;
+        }
+        setData(json.data);
+        setError(null);
+        setLoading(false);
+      },
+      (e) => {
+        if (ac.signal.aborted || (e as Error).name === "AbortError") return;
         setError(t("loadError"));
-        setData(null);
-        return;
-      }
-      setData(json.data);
-    } catch (e) {
-      if ((e as Error).name === "AbortError") return;
-      setError(t("loadError"));
-    } finally {
-      if (!ac.signal.aborted) setLoading(false);
-    }
+        setLoading(false);
+      },
+    );
   }, [page, t]);
 
   useEffect(() => {
@@ -111,7 +113,11 @@ export function CompliancePanel() {
               type="button"
               variant="outline"
               disabled={loading}
-              onClick={() => void load()}
+              onClick={() => {
+                setLoading(true);
+                setError(null);
+                void load();
+              }}
               className="inline-flex items-center gap-2"
             >
               <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} aria-hidden />
@@ -179,7 +185,10 @@ export function CompliancePanel() {
               type="button"
               variant="outline"
               disabled={!data.hasPrev}
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              onClick={() => {
+                setLoading(true);
+                setPage((p) => Math.max(1, p - 1));
+              }}
               className="inline-flex items-center gap-1"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden />
@@ -189,7 +198,10 @@ export function CompliancePanel() {
               type="button"
               variant="outline"
               disabled={!data.hasNext}
-              onClick={() => setPage((p) => p + 1)}
+              onClick={() => {
+                setLoading(true);
+                setPage((p) => p + 1);
+              }}
               className="inline-flex items-center gap-1"
             >
               {t("nextPage")}

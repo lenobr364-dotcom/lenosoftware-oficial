@@ -32,27 +32,30 @@ export function ProfileSettingsClient() {
   const [otpauthUrl, setOtpauthUrl] = useState<string | null>(null);
   const [totpCode, setTotpCode] = useState("");
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    try {
-      const r = await fetch("/api/admin/profile", { credentials: "include" });
-      const j = (await r.json()) as ProfileState & { ok?: boolean };
-      if (!r.ok || !j.ok) {
-        toast.error(t("profileLoadError"));
-        return;
-      }
-      setProfile({
-        hasDatabasePassword: j.hasDatabasePassword,
-        adminMfaModeOverride: j.adminMfaModeOverride,
-        totpUsesDatabaseSecret: j.totpUsesDatabaseSecret,
-        activeMfaFactor: j.activeMfaFactor,
-        totpSecretConfigured: j.totpSecretConfigured,
-      });
-      const o = j.adminMfaModeOverride;
-      setMfaSelect(o === null || o === undefined ? "" : o);
-    } finally {
-      setLoading(false);
-    }
+  const load = useCallback(() => {
+    return fetch("/api/admin/profile", { credentials: "include" }).then(
+      async (r) => {
+        const j = (await r.json()) as ProfileState & { ok?: boolean };
+        if (!r.ok || !j.ok) {
+          toast.error(t("profileLoadError"));
+          setLoading(false);
+          return;
+        }
+        setProfile({
+          hasDatabasePassword: j.hasDatabasePassword,
+          adminMfaModeOverride: j.adminMfaModeOverride,
+          totpUsesDatabaseSecret: j.totpUsesDatabaseSecret,
+          activeMfaFactor: j.activeMfaFactor,
+          totpSecretConfigured: j.totpSecretConfigured,
+        });
+        const o = j.adminMfaModeOverride;
+        setMfaSelect(o === null || o === undefined ? "" : o);
+        setLoading(false);
+      },
+      () => {
+        setLoading(false);
+      },
+    );
   }, [t]);
 
   useEffect(() => {

@@ -710,7 +710,10 @@
     "homeQuickCompliance": "الامتثال والشهادات",
     "homeQuickComplianceDesc": "إصدار شهادات امتثال SHA-256 وتصدير دفتر التدقيق (CSV/JSON).",
     "homeQuickDigitalLab": "المختبر الرقمي",
-    "homeQuickDigitalLabDesc": "منضدة Lumen Nexus الزجاجية — المخزون، لوحة التركيب والتحكم المتقدم."
+    "homeQuickDigitalLabDesc": "منضدة Lumen Nexus الزجاجية — المخزون، لوحة التركيب والتحكم المتقدم.",
+    "sidebarSectionBritagrid": "BritaGrid",
+    "sidebarNavBritagrid": "BritaGrid",
+    "sidebarNavFrota": "الأسطول المتنقل"
   },
   "LanguageSelector": {
     "selectRegion": "اختر المنطقة"
@@ -1710,7 +1713,10 @@
     "ctaEnter": "دخول الخزنة",
     "ctaCatalog": "عرض الكتالوج",
     "footerCopyright": "© {year} Leno.Software",
-    "footerStatus": "Barra do Garças · MT"
+    "footerStatus": "Barra do Garças · MT",
+    "productNavAria": "منتجات Leno.Software",
+    "navBritagrid": "BritaGrid",
+    "navFrota": "الأسطول المتنقل"
   },
   "Catalog": {
     "eyebrow": "كتالوج تقني",
@@ -1744,5 +1750,93 @@
     "readyVolume": "الحجم الجاهز",
     "costPerLiter": "التكلفة لكل لتر جاهز",
     "savings": "الفرق عن التكلفة الحالية"
+  },
+  "Britagrid": {
+    "metaTitleHub": "BritaGrid — تكسير وغربلة متنقلة | Leno.Software",
+    "metaDescriptionHub": "يعرض BritaGrid من Leno.Software مجموعات التكسير والغربلة المتنقلة. يبقى الاتصال المباشر مقفلاً داخل المنصة.",
+    "metaTitleFrota": "أسطول متنقل — تكسير وغربلة | Leno.Software",
+    "metaDescriptionFrota": "كتالوج كسارات فكية ومخروطية وصدمية وغرابيل وسكالبر متنقلة تحت Leno.Software.",
+    "brandLine": "BritaGrid · Leno.Software",
+    "navAria": "تنقل BritaGrid",
+    "navHome": "البداية",
+    "navHub": "BritaGrid",
+    "navFrota": "الأسطول",
+    "hubEyebrow": "تكسير وغربلة متنقلة",
+    "hubTitle": "مجموعات تتحرك مع الواجهة",
+    "hubLead": "BritaGrid هي واجهة Leno.Software للتكسير والغربلة المتنقلة. كل بطاقة مجموعة حقيقية على جنزير أو عجلات، مع الدائرة والسعة والحالة. يبقى الاتصال المباشر داخل المنصة.",
+    "hubCta": "فتح الأسطول",
+    "frotaEyebrow": "كتالوج الأسطول",
+    "frotaTitle": "مجموعات تكسير وغربلة متنقلة",
+    "frotaLead": "كسارات فكية ومخروطية وصدمية، ودائرة مغلقة، وسكالبر وغرابيل. تُنشر كمجموعات متنقلة. يظهر المشغّل باسم Leno.Software حتى الإفراج.",
+    "frotaCta": "العودة إلى BritaGrid",
+    "statSets": "المجموعات",
+    "statCrushing": "التكسير",
+    "statScreening": "الغربلة",
+    "empty": "لا توجد مجموعة متنقلة منشورة الآن.",
+    "capacity": "السعة",
+    "capacityValue": "{value} t/h",
+    "circuit": "الدائرة",
+    "hourReference": "مرجع الساعة",
+    "operator": "المشغّل",
+    "contactLockedTitle": "الاتصال مقفل",
+    "contactLockedBody": "يبقى الهاتف وواتساب والبريد والملفات والروابط الخارجية مخفية. لا تعرضها Leno.Software في هذه الشاشة.",
+    "status_disponivel": "متاح",
+    "status_reservado": "محجوز",
+    "status_em_operacao": "قيد التشغيل",
+    "status_operacional": "تشغيلي",
+    "status_alerta": "تنبيه",
+    "status_em_manutencao": "قيد الصيانة",
+    "types": {
+      "britador_mandibulas": "كسارة فكية على جنزير",
+      "britador_conico": "كسارة مخروطية على جنزير",
+      "britador_impacto": "كسارة صدمية على جنزير",
+      "peneira_inclinada": "غربال مائل",
+      "scalper": "سكالبر",
+      "conjunto_fechado": "مجموعة بدائرة مغلقة",
+      "britador_mandibulas_compacto": "كسارة فكية مدمجة على عجلات",
+      "peneira_horizontal": "غربال أفقي"
+    },
+    "regions": {
+      "circuito_primario": "دائرة أولية",
+      "circuito_secundario": "دائرة ثانوية",
+      "circuito_terciario": "دائرة ثالثة",
+      "classificacao": "تصنيف",
+      "pre_classificacao": "غربلة مسبقة",
+      "circuito_fechado": "دائرة مغلقة"
+    },
+    "sets": {
+      "set-mj-250": {
+        "name": "كسارة فكية على جنزير",
+        "description": "كسارة فكية أولية على جنزير. تغذية عريضة، دفع ديزل-هيدروليكي وسير للمنتج. مجموعة متنقلة وليست محطة ثابتة."
+      },
+      "set-mc-180": {
+        "name": "كسارة مخروطية على جنزير",
+        "description": "كسارة مخروطية بحجرة متوسطة على جنزير للمرحلة الثانوية. ضبط هيدروليكي وسير للمنتج."
+      },
+      "set-mi-160": {
+        "name": "كسارة صدمية أفقية متنقلة",
+        "description": "كسارة صدمية أفقية على جنزير للتكعيب في المرحلة الثالثة ولإعادة تدوير الخرسانة والصخر. ستارة قابلة للضبط."
+      },
+      "set-ps-320": {
+        "name": "غربال مائل بثلاثة أسطح",
+        "description": "غربال مائل بثلاثة أسطح على جنزير. يفصل المنتج إلى ثلاثة مقاسات، مع ممر ومزالق."
+      },
+      "set-sc-150": {
+        "name": "سكالبر بسطحين",
+        "description": "سكالبر بسطحين على جنزير يفصل النواعم والكتل قبل الفكية الأولية. شبكة مقواة وسير للمار."
+      },
+      "set-cf-140": {
+        "name": "دائرة مغلقة بمخروط وإرجاع",
+        "description": "هيكل واحد مع مخروط وغربال إرجاع. يعود المحتجز إلى المخروط ويخرج المار مصنفاً."
+      },
+      "set-mj-90": {
+        "name": "كسارة فكية مدمجة على عجلات",
+        "description": "كسارة فكية مدمجة على عجلات للواجهات القصيرة والساحات الضيقة. أولي أصغر مع تغذية وسير."
+      },
+      "set-ph-220": {
+        "name": "غربال أفقي بسطحين",
+        "description": "غربال أفقي بسطحين على جنزير بحركة إهليلجية، لإنهاء المقاسات المتوسطة في آخر الدائرة المتنقلة."
+      }
+    }
   }
 }

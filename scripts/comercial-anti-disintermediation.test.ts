@@ -59,10 +59,27 @@ section("texto limpo passa");
   assert.equal(containsBlockedContact(clean.original), false);
 }
 
-section("catálogo público não lista manutenção pesada nem britagem");
+section("catálogo público lista conjuntos móveis e oculta contato");
 {
   const list = listPublicEquipment();
-  assert.equal(list.length, 0);
+  assert.ok(list.length >= 6);
+  for (const item of list) {
+    assert.equal(item.contactReleased, false);
+    assert.equal(item.phone, null);
+    assert.equal(item.whatsapp, null);
+    assert.equal(item.email, null);
+    assert.equal(item.social, null);
+    assert.equal(item.website, null);
+    assert.equal(containsBlockedContact(item.description), false);
+    assert.equal(
+      /barra do garças|cuiabá|cuiaba|são paulo|sao paulo/i.test(
+        `${item.region} ${item.name} ${item.description} ${item.ownerDisplayName}`,
+      ),
+      false,
+    );
+  }
+  assert.ok(list.some((item) => item.type.startsWith("britador") || item.type === "conjunto_fechado"));
+  assert.ok(list.some((item) => item.type.startsWith("peneira") || item.type === "scalper"));
   assert.equal(getPublicEquipment("eq-exc-01"), null);
   const missing = createProposal({
     equipmentId: "eq-exc-01",

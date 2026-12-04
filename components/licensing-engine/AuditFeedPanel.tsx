@@ -3,7 +3,7 @@
 import type { AuditLedgerEntry } from "@/lib/audit/types";
 import { X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type AuditFeedPanelProps = {
   open: boolean;
@@ -24,39 +24,47 @@ export function AuditFeedPanel({ open, onClose, pollMs = 4_000 }: AuditFeedPanel
   const t = useTranslations("SmartLicensingEngine");
   const locale = useLocale();
   const [rows, setRows] = useState<AuditLedgerEntry[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(open);
   const abortRef = useRef<AbortController | null>(null);
-
-  const load = useCallback(async () => {
-    if (!open) return;
-    abortRef.current?.abort();
-    const ac = new AbortController();
-    abortRef.current = ac;
-    setLoading(true);
-    try {
-      const qs = new URLSearchParams({ page: "1", pageSize: "12", severity: "all", category: "all" });
-      const res = await fetch(`/api/dashboard/audit/logs?${qs}`, {
-        signal: ac.signal,
-        credentials: "same-origin",
-      });
-      const json = (await res.json()) as { ok: boolean; data?: { items: AuditLedgerEntry[] } };
-      if (json.ok && json.data) setRows(json.data.items);
-    } catch (e) {
-      if ((e as Error).name !== "AbortError") setRows([]);
-    } finally {
-      if (!ac.signal.aborted) setLoading(false);
-    }
-  }, [open]);
+  const [trackedOpen, setTrackedOpen] = useState(open);
+  if (open !== trackedOpen) {
+    setTrackedOpen(open);
+    if (open) setLoading(true);
+  }
 
   useEffect(() => {
     if (!open) return;
-    void load();
-    const id = window.setInterval(() => void load(), pollMs);
+    let cancelled = false;
+    const pull = () => {
+      abortRef.current?.abort();
+      const ac = new AbortController();
+      abortRef.current = ac;
+      const qs = new URLSearchParams({ page: "1", pageSize: "12", severity: "all", category: "all" });
+      return fetch(`/api/dashboard/audit/logs?${qs}`, {
+        signal: ac.signal,
+        credentials: "same-origin",
+      }).then(
+        async (res) => {
+          const json = (await res.json()) as { ok: boolean; data?: { items: AuditLedgerEntry[] } };
+          if (cancelled || ac.signal.aborted) return;
+          if (json.ok && json.data) setRows(json.data.items);
+          setLoading(false);
+        },
+        (e) => {
+          if (cancelled || ac.signal.aborted || (e as Error).name === "AbortError") return;
+          setRows([]);
+          setLoading(false);
+        },
+      );
+    };
+    void pull();
+    const id = window.setInterval(() => void pull(), pollMs);
     return () => {
+      cancelled = true;
       window.clearInterval(id);
       abortRef.current?.abort();
     };
-  }, [load, open, pollMs]);
+  }, [open, pollMs]);
 
   if (!open) return null;
 
