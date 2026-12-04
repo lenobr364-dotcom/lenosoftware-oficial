@@ -713,7 +713,9 @@
     "executiveLogout": "Logout",
     "sidebarSectionBritagrid": "BritaGrid",
     "sidebarNavBritagrid": "BritaGrid",
-    "sidebarNavFrota": "Flota móvil"
+    "sidebarNavFrota": "Flota móvil",
+    "sidebarNavCustos": "Costos de trituración",
+    "sidebarNavAssinatura": "Suscripción"
   },
   "LanguageSelector": {
     "selectRegion": "Select Region"
@@ -1837,6 +1839,40 @@
         "name": "Criba horizontal de dos pisos",
         "description": "Criba horizontal de dos pisos sobre orugas, movimiento elíptico, para el acabado de las fracciones medias."
       }
-    }
+    },
+    "navCustos": "Costos",
+    "navAssinatura": "Suscripción",
+    "metaTitleCustos": "Costos de trituración — R$/m³, R$/t y R$/h | Leno.Software",
+    "metaDescriptionCustos": "Pantalla de costos con densidad aparente y minerales registrados. Leno.Software.",
+    "metaTitleAssinatura": "Operador/Locador y Frota Enterprise | Leno.Software",
+    "metaDescriptionAssinatura": "Suscripción y cancelación self-service de los planes en reales. El contacto sigue bloqueado.",
+    "custosEyebrow": "Costo de producción",
+    "custosTitle": "R$/m³, R$/t y R$/h",
+    "custosLead": "Elija un mineral registrado. La densidad entra en el campo y se puede ajustar. R$/t y R$/h siguen las fórmulas existentes. R$/m³ es R$/t por la densidad aparente.",
+    "custosMaterial": "Mineral registrado",
+    "custosDensity": "Densidad aparente (t/m³)",
+    "custosRental": "Alquiler (R$)",
+    "custosExtras": "Extras (R$)",
+    "custosHours": "Horas de máquina",
+    "custosTons": "Toneladas",
+    "custosSubmit": "Calcular",
+    "custosSaveDensity": "Guardar densidad registrada",
+    "custosSaved": "Densidad guardada para este mineral.",
+    "custosLoadError": "No se pudieron cargar los minerales registrados.",
+    "custosInvalid": "Revise los números e intente de nuevo.",
+    "custosTotal": "Total",
+    "custosPerHour": "R$/h",
+    "custosPerTon": "R$/t",
+    "custosPerCubic": "R$/m³",
+    "assinaturaEyebrow": "Self-service",
+    "assinaturaTitle": "Operador/Locador y Frota Enterprise",
+    "assinaturaLead": "Registre el plan mensual y cancele la recurrencia aquí. Son los planes en reales, no los planes ChemVault en dólares.",
+    "assinaturaPaymentClosed": "No hay un proveedor de pago real en esta pantalla. La suscripción queda registrada, el pago no se confirma y el contacto de la flota sigue bloqueado.",
+    "assinaturaLoadError": "No se pudo actualizar la suscripción.",
+    "assinaturaActive": "Recurrencia activa",
+    "assinaturaUnpaid": "Pago no confirmado.",
+    "assinaturaCancel": "Cancelar recurrencia",
+    "assinaturaPerMonth": "/mes",
+    "assinaturaSubscribe": "Registrar suscripción"
   }
 }

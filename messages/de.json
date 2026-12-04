@@ -713,7 +713,9 @@
     "homeQuickDigitalLabDesc": "Lumen Nexus Glass-Workbench — Inventar, Formulierungs-Canvas und erweiterte Prozesssteuerung.",
     "sidebarSectionBritagrid": "BritaGrid",
     "sidebarNavBritagrid": "BritaGrid",
-    "sidebarNavFrota": "Mobile Flotte"
+    "sidebarNavFrota": "Mobile Flotte",
+    "sidebarNavCustos": "Brechkosten",
+    "sidebarNavAssinatura": "Abonnement"
   },
   "LanguageSelector": {
     "selectRegion": "Region wählen"
@@ -1837,6 +1839,40 @@
         "name": "Horizontalsieb mit zwei Decks",
         "description": "Horizontales Zweidecksieb auf Raupen mit elliptischer Bewegung, für die Nachklassierung mittlerer Fraktionen."
       }
-    }
+    },
+    "navCustos": "Kosten",
+    "navAssinatura": "Abo",
+    "metaTitleCustos": "Brechkosten — R$/m³, R$/t und R$/h | Leno.Software",
+    "metaDescriptionCustos": "Kostenansicht mit scheinbarer Dichte und hinterlegten Erzen. Leno.Software.",
+    "metaTitleAssinatura": "Operador/Locador und Frota Enterprise | Leno.Software",
+    "metaDescriptionAssinatura": "Abo und Kündigung der BRL-Pläne. Kontakt bleibt ohne echten Zahlungsanbieter gesperrt.",
+    "custosEyebrow": "Produktionskosten",
+    "custosTitle": "R$/m³, R$/t und R$/h",
+    "custosLead": "Wählen Sie ein hinterlegtes Erz. Die Dichte füllt das Feld und bleibt editierbar. R$/t und R$/h nutzen die bestehenden Formeln. R$/m³ ist R$/t mal scheinbare Dichte.",
+    "custosMaterial": "Hinterlegtes Erz",
+    "custosDensity": "Scheinbare Dichte (t/m³)",
+    "custosRental": "Miete (R$)",
+    "custosExtras": "Zusatz (R$)",
+    "custosHours": "Maschinenstunden",
+    "custosTons": "Tonnen",
+    "custosSubmit": "Berechnen",
+    "custosSaveDensity": "Dichte speichern",
+    "custosSaved": "Dichte für dieses Erz gespeichert.",
+    "custosLoadError": "Die Erze konnten nicht geladen werden.",
+    "custosInvalid": "Prüfen Sie die Zahlen und versuchen Sie es erneut.",
+    "custosTotal": "Summe",
+    "custosPerHour": "R$/h",
+    "custosPerTon": "R$/t",
+    "custosPerCubic": "R$/m³",
+    "assinaturaEyebrow": "Self-Service",
+    "assinaturaTitle": "Operador/Locador und Frota Enterprise",
+    "assinaturaLead": "Registrieren Sie den Monatsplan und kündigen Sie die Wiederkehr hier. Das sind die BRL-Pläne, nicht die ChemVault-USD-Pläne.",
+    "assinaturaPaymentClosed": "Auf diesem Bildschirm gibt es keinen echten Zahlungsanbieter. Das Abo wird gespeichert, die Zahlung bleibt unbestätigt und der Flottenkontakt bleibt gesperrt.",
+    "assinaturaLoadError": "Das Abo konnte nicht aktualisiert werden.",
+    "assinaturaActive": "Aktive Wiederkehr",
+    "assinaturaUnpaid": "Zahlung nicht bestätigt.",
+    "assinaturaCancel": "Wiederkehr kündigen",
+    "assinaturaPerMonth": "/Monat",
+    "assinaturaSubscribe": "Abo registrieren"
   }
 }

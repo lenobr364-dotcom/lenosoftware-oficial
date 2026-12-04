@@ -102,6 +102,8 @@ export type DetailedProposalCostInput = {
   mobilizationBrl?: number;
   /** Desmobilização (BRL) */
   demobilizationBrl?: number;
+  /** Densidade aparente (t/m³). Sem valor válido, R$/m³ fica nulo e R$/t não muda. */
+  densityTPerM3?: number;
 };
 
 export type DetailedProposalCostResult = {
@@ -122,6 +124,8 @@ export type DetailedProposalCostResult = {
   totalBrl: number;
   costPerTonBrl: number | null;
   costPerMachineHourLoadedBrl: number | null;
+  densityTPerM3: number | null;
+  costPerCubicMeterBrl: number | null;
 };
 
 export function calculateDetailedProposalCost(
@@ -153,6 +157,12 @@ export function calculateDetailedProposalCost(
   const costPerHourLoaded =
     machineHours > 0 ? Math.round((totalBrl / machineHours) * 100) / 100 : null;
 
+  const densityTPerM3 = Number(input.densityTPerM3);
+  const costPerCubicMeterBrl =
+    costPerTon != null && Number.isFinite(densityTPerM3) && densityTPerM3 > 0
+      ? Math.round(costPerTon * densityTPerM3 * 100) / 100
+      : null;
+
   return {
     dryMachineHourBrl,
     machineHours,
@@ -171,5 +181,85 @@ export function calculateDetailedProposalCost(
     totalBrl,
     costPerTonBrl: costPerTon,
     costPerMachineHourLoadedBrl: costPerHourLoaded,
+    densityTPerM3: Number.isFinite(densityTPerM3) ? densityTPerM3 : null,
+    costPerCubicMeterBrl,
+  };
+}
+
+export type CostPerCubicMeterInput = {
+  costPerTonBrl: number | null;
+  /** Densidade aparente do minério alimentado, em toneladas por metro cúbico. */
+  densityTPerM3: number;
+};
+
+export type CostPerCubicMeterResult = {
+  costPerCubicMeterBrl: number | null;
+  densityTPerM3: number;
+};
+
+/** R$/m³ = R$/t × densidade aparente (t/m³). Não altera o cálculo de R$/t. */
+export function calculateCostPerCubicMeter(input: CostPerCubicMeterInput): CostPerCubicMeterResult {
+  const densityTPerM3 = Number(input.densityTPerM3);
+  const costPerTonBrl = input.costPerTonBrl;
+  if (
+    costPerTonBrl == null ||
+    !Number.isFinite(costPerTonBrl) ||
+    !Number.isFinite(densityTPerM3) ||
+    densityTPerM3 <= 0
+  ) {
+    return {
+      costPerCubicMeterBrl: null,
+      densityTPerM3,
+    };
+  }
+  return {
+    costPerCubicMeterBrl: Math.round(costPerTonBrl * densityTPerM3 * 100) / 100,
+    densityTPerM3,
+  };
+}
+
+export type ProductionCostInput = {
+  rentalCostBrl: number;
+  extrasBrl?: number;
+  machineHours: number;
+  tons: number;
+  densityTPerM3: number;
+};
+
+export type ProductionCostResult = {
+  totalBrl: number;
+  costPerMachineHourBrl: number | null;
+  costPerTonBrl: number | null;
+  costPerCubicMeterBrl: number | null;
+  densityTPerM3: number;
+  machineHours: number;
+  tons: number;
+};
+
+/**
+ * R$/h e R$/t saem das funções já existentes. R$/m³ aplica a densidade sobre o R$/t.
+ */
+export function calculateProductionCost(input: ProductionCostInput): ProductionCostResult {
+  const hour = calculateMachineHourCost({
+    rentalCostBrl: input.rentalCostBrl,
+    machineHours: input.machineHours,
+    extrasBrl: input.extrasBrl,
+  });
+  const ton = calculateCostPerTon({
+    totalCostBrl: hour.totalBrl,
+    tons: input.tons,
+  });
+  const cubic = calculateCostPerCubicMeter({
+    costPerTonBrl: ton.costPerTonBrl,
+    densityTPerM3: input.densityTPerM3,
+  });
+  return {
+    totalBrl: hour.totalBrl,
+    costPerMachineHourBrl: hour.costPerMachineHourBrl,
+    costPerTonBrl: ton.costPerTonBrl,
+    costPerCubicMeterBrl: cubic.costPerCubicMeterBrl,
+    densityTPerM3: cubic.densityTPerM3,
+    machineHours: hour.machineHours,
+    tons: ton.tons,
   };
 }

@@ -713,7 +713,9 @@
     "homeQuickDigitalLabDesc": "منضدة Lumen Nexus الزجاجية — المخزون، لوحة التركيب والتحكم المتقدم.",
     "sidebarSectionBritagrid": "BritaGrid",
     "sidebarNavBritagrid": "BritaGrid",
-    "sidebarNavFrota": "الأسطول المتنقل"
+    "sidebarNavFrota": "الأسطول المتنقل",
+    "sidebarNavCustos": "تكاليف التكسير",
+    "sidebarNavAssinatura": "الاشتراك"
   },
   "LanguageSelector": {
     "selectRegion": "اختر المنطقة"
@@ -1837,6 +1839,40 @@
         "name": "غربال أفقي بسطحين",
         "description": "غربال أفقي بسطحين على جنزير بحركة إهليلجية، لإنهاء المقاسات المتوسطة في آخر الدائرة المتنقلة."
       }
-    }
+    },
+    "navCustos": "التكاليف",
+    "navAssinatura": "الاشتراك",
+    "metaTitleCustos": "تكاليف التكسير — R$/m³ و R$/t و R$/h | Leno.Software",
+    "metaDescriptionCustos": "شاشة تكاليف بالكثافة الظاهرية والخامات المسجلة. Leno.Software.",
+    "metaTitleAssinatura": "Operador/Locador و Frota Enterprise | Leno.Software",
+    "metaDescriptionAssinatura": "اشتراك وإلغاء ذاتي لخطط الريال. يبقى الاتصال مقفلاً بلا مزود دفع حقيقي.",
+    "custosEyebrow": "تكلفة الإنتاج",
+    "custosTitle": "R$/m³ و R$/t و R$/h",
+    "custosLead": "اختر خاماً مسجلاً. يملأ حقل الكثافة ويمكن تعديله. يبقى حساب R$/t و R$/h على الصيغ القائمة. R$/m³ هو R$/t مضروباً في الكثافة الظاهرية.",
+    "custosMaterial": "خام مسجل",
+    "custosDensity": "الكثافة الظاهرية (t/m³)",
+    "custosRental": "الإيجار (R$)",
+    "custosExtras": "إضافات (R$)",
+    "custosHours": "ساعات الآلة",
+    "custosTons": "أطنان",
+    "custosSubmit": "احسب",
+    "custosSaveDensity": "حفظ الكثافة المسجلة",
+    "custosSaved": "حُفظت كثافة هذا الخام.",
+    "custosLoadError": "تعذر تحميل الخامات المسجلة.",
+    "custosInvalid": "راجع الأرقام ثم أعد المحاولة.",
+    "custosTotal": "الإجمالي",
+    "custosPerHour": "R$/h",
+    "custosPerTon": "R$/t",
+    "custosPerCubic": "R$/m³",
+    "assinaturaEyebrow": "خدمة ذاتية",
+    "assinaturaTitle": "Operador/Locador و Frota Enterprise",
+    "assinaturaLead": "سجّل الخطة الشهرية وألغِ التكرار من هنا. هذه خطط الريال، وليست خطط ChemVault بالدولار.",
+    "assinaturaPaymentClosed": "لا يوجد مزود دفع حقيقي في هذه الشاشة. يُسجَّل الاشتراك، ويبقى الدفع غير مؤكد، ويظل اتصال الأسطول مقفلاً.",
+    "assinaturaLoadError": "تعذر تحديث الاشتراك.",
+    "assinaturaActive": "تكرار نشط",
+    "assinaturaUnpaid": "الدفع غير مؤكد.",
+    "assinaturaCancel": "إلغاء التكرار",
+    "assinaturaPerMonth": "/شهر",
+    "assinaturaSubscribe": "تسجيل الاشتراك"
   }
 }

@@ -4,11 +4,16 @@
  */
 
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 
 import {
+  calculateCostPerCubicMeter,
   calculateCostPerTon,
   calculateDetailedProposalCost,
   calculateMachineHourCost,
+  calculateProductionCost,
 } from "../lib/anti-disintermediation/calculators";
 import {
   CONTACT_MASK,
@@ -24,7 +29,23 @@ import {
   calculateCommissionBrl,
   getPixBillingConfig,
 } from "../lib/comercial/plans";
-import { createProposal, getPublicEquipment, listPublicEquipment } from "../lib/comercial/store";
+import {
+  acceptProposal,
+  cancelSubscription,
+  createProposal,
+  createSubscription,
+  formalizeAndReleaseContacts,
+  getPublicEquipment,
+  listMaterials,
+  listPublicEquipment,
+  listSubscriptions,
+  resetComercialStoreForTests,
+  updateMaterialDensity,
+} from "../lib/comercial/store";
+
+const stateFile = path.join(os.tmpdir(), `leno-comercial-test-${process.pid}.json`);
+process.env.COMERCIAL_STATE_FILE = stateFile;
+fs.rmSync(stateFile, { force: true });
 
 function section(name: string) {
   console.log(`\n✓ ${name}`);
@@ -134,6 +155,90 @@ section("cálculo detalhado de custo permanece sem catálogo de britagem");
   assert.ok(costs.wearFactor > 1);
   assert.ok(costs.totalBrl > costs.dryMachineTotalBrl);
   assert.ok(costs.costPerTonBrl != null);
+}
+
+section("gate de contato permanece fechado sem provedor real");
+{
+  const created = createProposal({
+    equipmentId: "set-mj-250",
+    locatarioId: "loc-gate",
+    locatarioDisplayName: "Obra",
+    notes: "sem contato direto",
+    requestedHours: 8,
+    estimatedTons: 200,
+  });
+  assert.equal(created.ok, true);
+  if (!created.ok) throw new Error("proposal");
+  const accepted = acceptProposal({
+    proposalId: created.proposal.id,
+    actorId: "loc-gate",
+    actorRole: "locatario",
+    acceptExclusivity: true,
+    acknowledgeCnpj: "36.962.878/0001-55",
+  });
+  assert.equal(accepted.ok, true);
+  const released = formalizeAndReleaseContacts(created.proposal.id);
+  assert.equal(released.ok, false);
+  if (released.ok) throw new Error("gate");
+  assert.equal(released.error, "payment_not_confirmed");
+  const pub = getPublicEquipment("set-mj-250");
+  assert.equal(pub?.phone, null);
+  assert.equal(pub?.email, null);
+  assert.equal(pub?.contactReleased, false);
+}
+
+section("R$/m³ usa a densidade e os minérios cadastrados");
+{
+  assert.equal(calculateCostPerCubicMeter({ costPerTonBrl: 40, densityTPerM3: 2.5 }).costPerCubicMeterBrl, 100);
+  assert.equal(calculateCostPerCubicMeter({ costPerTonBrl: 40, densityTPerM3: 0 }).costPerCubicMeterBrl, null);
+  const production = calculateProductionCost({
+    rentalCostBrl: 8000,
+    extrasBrl: 2000,
+    machineHours: 10,
+    tons: 250,
+    densityTPerM3: 2,
+  });
+  assert.equal(production.costPerMachineHourBrl, 1000);
+  assert.equal(production.costPerTonBrl, 40);
+  assert.equal(production.costPerCubicMeterBrl, 80);
+  const names = listMaterials().map((item) => item.name);
+  assert.equal(names.length, 5);
+  for (const name of ["Hematita", "Fosfato", "Manganês", "Terras raras", "Ouro"]) {
+    assert.ok(names.includes(name), name);
+  }
+}
+
+section("assinatura persiste o restart e o cancelamento não libera contato");
+{
+  const created = createSubscription({ actorId: "cliente-teste", planId: "operador_locador" });
+  assert.equal(created.ok, true);
+  if (!created.ok) throw new Error("sub");
+  assert.equal(created.subscription.priceMonthlyBrl, 497);
+  assert.equal(created.subscription.planName, "Operador/Locador");
+  assert.equal(created.subscription.paymentConfirmed, false);
+  resetComercialStoreForTests();
+  const loaded = listSubscriptions("cliente-teste");
+  assert.equal(loaded[0]?.status, "active");
+  assert.equal(loaded[0]?.paymentConfirmed, false);
+  const canceled = cancelSubscription({
+    actorId: "cliente-teste",
+    subscriptionId: created.subscription.id,
+  });
+  assert.equal(canceled.ok, true);
+  if (!canceled.ok) throw new Error("cancel");
+  assert.equal(canceled.subscription.status, "canceled");
+  resetComercialStoreForTests();
+  assert.equal(listSubscriptions("cliente-teste")[0]?.status, "canceled");
+  const enterprise = createSubscription({ actorId: "cliente-teste", planId: "frota_enterprise" });
+  assert.equal(enterprise.ok, true);
+  if (!enterprise.ok) throw new Error("enterprise");
+  assert.equal(enterprise.subscription.priceMonthlyBrl, 1490);
+  assert.equal(enterprise.subscription.planName, "Frota Enterprise");
+  const updated = updateMaterialDensity("hematita", 3.8);
+  assert.equal(updated.ok, true);
+  resetComercialStoreForTests();
+  assert.equal(listMaterials().find((item) => item.id === "hematita")?.densityTPerM3, 3.8);
+  assert.equal(getPublicEquipment("set-mj-250")?.contactReleased, false);
 }
 
 console.log("\nAll comercial anti-disintermediation tests passed.\n");

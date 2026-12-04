@@ -713,7 +713,9 @@
     "homeQuickDigitalLabDesc": "Lumen Nexus ग्लास वर्कबेंच — इन्वेंटरी, फ़ॉर्मुलेशन कैनवास और उन्नत नियंत्रण।",
     "sidebarSectionBritagrid": "BritaGrid",
     "sidebarNavBritagrid": "BritaGrid",
-    "sidebarNavFrota": "मोबाइल बेड़ा"
+    "sidebarNavFrota": "मोबाइल बेड़ा",
+    "sidebarNavCustos": "क्रशिंग लागत",
+    "sidebarNavAssinatura": "सदस्यता"
   },
   "LanguageSelector": {
     "selectRegion": "क्षेत्र चुनें"
@@ -1837,6 +1839,40 @@
         "name": "दो डेक की क्षैतिज स्क्रीन",
         "description": "ट्रैक पर दो डेक की क्षैतिज स्क्रीन, अंडाकार गति के साथ, मध्यम आकार की फिनिशिंग के लिए।"
       }
-    }
+    },
+    "navCustos": "लागत",
+    "navAssinatura": "सदस्यता",
+    "metaTitleCustos": "क्रशिंग लागत — R$/m³, R$/t और R$/h | Leno.Software",
+    "metaDescriptionCustos": "स्पष्ट घनत्व और पंजीकृत अयस्कों के साथ लागत स्क्रीन। Leno.Software.",
+    "metaTitleAssinatura": "Operador/Locador और Frota Enterprise | Leno.Software",
+    "metaDescriptionAssinatura": "रियल योजनाओं की स्वयं-सेवा सदस्यता। असली भुगतान के बिना संपर्क बंद रहता है।",
+    "custosEyebrow": "उत्पादन लागत",
+    "custosTitle": "R$/m³, R$/t और R$/h",
+    "custosLead": "पंजीकृत अयस्क चुनें। घनत्व क्षेत्र भर जाता है और बदला जा सकता है। R$/t और R$/h पुराने सूत्रों पर रहते हैं। R$/m³, R$/t गुणा स्पष्ट घनत्व है।",
+    "custosMaterial": "पंजीकृत अयस्क",
+    "custosDensity": "स्पष्ट घनत्व (t/m³)",
+    "custosRental": "किराया (R$)",
+    "custosExtras": "अतिरिक्त (R$)",
+    "custosHours": "मशीन घंटे",
+    "custosTons": "टन",
+    "custosSubmit": "गणना करें",
+    "custosSaveDensity": "पंजीकृत घनत्व सहेजें",
+    "custosSaved": "इस अयस्क का घनत्व सहेजा गया।",
+    "custosLoadError": "पंजीकृत अयस्क लोड नहीं हो सके।",
+    "custosInvalid": "संख्याएँ जाँचें और फिर कोशिश करें।",
+    "custosTotal": "कुल",
+    "custosPerHour": "R$/h",
+    "custosPerTon": "R$/t",
+    "custosPerCubic": "R$/m³",
+    "assinaturaEyebrow": "स्वयं-सेवा",
+    "assinaturaTitle": "Operador/Locador और Frota Enterprise",
+    "assinaturaLead": "मासिक योजना दर्ज करें और आवर्ती शुल्क यहीं रद्द करें। ये रियल की योजनाएँ हैं, ChemVault की डॉलर योजनाएँ नहीं।",
+    "assinaturaPaymentClosed": "इस स्क्रीन पर कोई असली भुगतान प्रदाता नहीं है। सदस्यता दर्ज होती है, भुगतान अपुष्ट रहता है और बेड़े का संपर्क बंद रहता है।",
+    "assinaturaLoadError": "सदस्यता अपडेट नहीं हो सकी।",
+    "assinaturaActive": "सक्रिय आवृत्ति",
+    "assinaturaUnpaid": "भुगतान पुष्ट नहीं।",
+    "assinaturaCancel": "आवृत्ति रद्द करें",
+    "assinaturaPerMonth": "/माह",
+    "assinaturaSubscribe": "सदस्यता दर्ज करें"
   }
 }

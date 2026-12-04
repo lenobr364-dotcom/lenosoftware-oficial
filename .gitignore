@@ -41,6 +41,10 @@ yarn-error.log*
 /prisma/dev.db
 /prisma/dev.db-journal
 
+# estado comercial local (propostas, assinaturas, materiais). Sobrevive a restart; não vai para o git.
+/data/comercial-state.json
+/data/comercial-state.json.tmp
+
 # vercel
 .vercel
 

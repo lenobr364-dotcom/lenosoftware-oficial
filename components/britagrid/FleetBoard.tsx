@@ -1,7 +1,5 @@
-import { AntiDisintermediationBanner } from "@/components/comercial/AntiDisintermediationBanner";
+import { BritagridChrome } from "@/components/britagrid/BritagridChrome";
 import { MaskedText } from "@/components/comercial/MaskedText";
-import { LenoSeal } from "@/app/components/executive/LenoSeal";
-import { LocaleSwitch } from "@/app/components/executive/LocaleSwitch";
 import { Link } from "@/i18n/navigation";
 import { listPublicEquipment } from "@/lib/comercial/store";
 import type { EquipmentStatus, PublicEquipment } from "@/lib/comercial/types";
@@ -32,48 +30,7 @@ export async function FleetBoard({ mode }: { mode: "hub" | "frota" }) {
   const screening = equipment.length - crushing;
 
   return (
-    <div className="cv-executive min-h-screen">
-      <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
-        <div>
-          <p className="text-xs uppercase tracking-[0.32em] text-[#10B981]">{t("brandLine")}</p>
-          <LenoSeal className="mt-2" />
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <nav className="flex flex-wrap items-center gap-2" aria-label={t("navAria")}>
-            <Link
-              href="/"
-              className="rounded-full border border-white/10 px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-[#f4f1ea]/70 transition hover:border-[#D4AF37]/50 hover:text-[#D4AF37]"
-            >
-              {t("navHome")}
-            </Link>
-            <Link
-              href="/britagrid"
-              aria-current={mode === "hub" ? "page" : undefined}
-              className={`rounded-full border px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.14em] transition ${
-                mode === "hub"
-                  ? "border-[#D4AF37]/70 bg-[#D4AF37]/15 text-[#f3e2a4]"
-                  : "border-white/10 text-[#f4f1ea]/70 hover:border-[#D4AF37]/50 hover:text-[#D4AF37]"
-              }`}
-            >
-              {t("navHub")}
-            </Link>
-            <Link
-              href="/frota"
-              aria-current={mode === "frota" ? "page" : undefined}
-              className={`rounded-full border px-3 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.14em] transition ${
-                mode === "frota"
-                  ? "border-[#10B981]/70 bg-[#10B981]/15 text-emerald-100"
-                  : "border-white/10 text-[#f4f1ea]/70 hover:border-[#10B981]/50 hover:text-emerald-200"
-              }`}
-            >
-              {t("navFrota")}
-            </Link>
-          </nav>
-          <LocaleSwitch />
-        </div>
-      </header>
-
-      <main className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6 pb-20">
+    <BritagridChrome current={mode}>
         <section className="cv-glass rounded-[2rem] px-6 py-12 md:px-12 md:py-16">
           <p className="text-[0.68rem] uppercase tracking-[0.28em] text-[#D4AF37]">
             {mode === "hub" ? t("hubEyebrow") : t("frotaEyebrow")}
@@ -117,8 +74,6 @@ export async function FleetBoard({ mode }: { mode: "hub" | "frota" }) {
           </div>
         </section>
 
-        <AntiDisintermediationBanner />
-
         {equipment.length === 0 ? (
           <p className="cv-glass rounded-3xl px-6 py-10 text-sm text-[#f4f1ea]/70">{t("empty")}</p>
         ) : (
@@ -130,8 +85,7 @@ export async function FleetBoard({ mode }: { mode: "hub" | "frota" }) {
             ))}
           </ul>
         )}
-      </main>
-    </div>
+    </BritagridChrome>
   );
 }
 

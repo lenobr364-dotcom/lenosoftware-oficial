@@ -8,16 +8,13 @@ import {
   calculateCommissionBrl,
   type CommissionKind,
 } from "@/lib/comercial/plans";
-import {
-  formalizeAndReleaseContacts,
-  getProposal,
-} from "@/lib/comercial/store";
+import { getProposal } from "@/lib/comercial/store";
 
 export const runtime = "nodejs";
 
 /**
- * Pix Santander PJ do fluxo comercial Leno.Software.
- * Exige proposta com exclusividade aceita; ao confirmar, libera contatos.
+ * Pix do fluxo comercial Leno.Software.
+ * Sem provedor real, a cobrança não é confirmada e o contato não é liberado.
  */
 const pixSchema = z.object({
   proposalId: z.string().min(1),
@@ -58,16 +55,6 @@ export async function POST(request: Request) {
       });
     }
 
-    const chavePix = process.env.PIX_CHAVE_PRIMARIA?.trim() || EXPECTED_LENO_CNPJ;
-    const released = formalizeAndReleaseContacts(parsed.data.proposalId);
-    if (!released.ok) {
-      return jsonApiError(400, {
-        error: released.error,
-        message: released.message,
-        scope: "comercial.pix.POST",
-      });
-    }
-
     const plan = parsed.data.planId
       ? COMERCIAL_PLANS.find((p) => p.id === parsed.data.planId) ?? null
       : null;
@@ -76,26 +63,20 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       ok: true,
-      status: "sucesso",
-      agente_emissor: "Lumen onel",
+      status: "pagamento_nao_confirmado",
+      agente_emissor: "Leno.Software",
       canal: "Santander PJ · Pix",
       cnpj: EXPECTED_LENO_CNPJ,
-      chave_recebedora: chavePix,
-      cobranca: {
-        valor: parsed.data.valor,
-        descricao: parsed.data.descricao,
-        linha_digitavel: `00020126580014br.gov.bcb.pix0136${chavePix}5204000053039865802BR5913Leno Software6015Barra do Garcas62070503***6304ABCD`,
-      },
       plan,
       commission: {
         kind: commissionKind,
         rate: commissionKind === "subscriber" ? 0.025 : 0.04,
         amountBrl: commissionBrl,
       },
-      email_cliente_notificado: parsed.data.clienteEmail,
-      proposal: released.proposal,
-      equipment: released.equipment,
-      contactsReleased: true,
+      proposal,
+      contactsReleased: false,
+      message:
+        "Não há provedor de pagamento real. O Pix simulado não confirma a cobrança e não libera telefone, WhatsApp, e-mail, @usuário nem links.",
       timestamp: new Date().toISOString(),
     });
   } catch (cause) {
