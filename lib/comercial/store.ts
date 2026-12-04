@@ -10,10 +10,14 @@ import {
   sanitizeUserInput,
 } from "@/lib/anti-disintermediation/contact-sanitize";
 import { FROTA_COMERCIAL_SEED } from "@/lib/comercial/catalog";
+import { isFeedMaterialId, type FeedMaterial } from "@/lib/comercial/materials";
+import { readPersistedState, writePersistedState } from "@/lib/comercial/persist";
+import { getComercialPlan, type ComercialPlanId } from "@/lib/comercial/plans";
 import type {
   ComercialEquipment,
   ComercialMessage,
   ComercialProposal,
+  ComercialSubscription,
   PublicEquipment,
 } from "@/lib/comercial/types";
 
@@ -22,6 +26,8 @@ type StoreShape = {
   proposals: ComercialProposal[];
   messages: ComercialMessage[];
   exclusivityLog: ExclusivityAcceptanceRecord[];
+  subscriptions: ComercialSubscription[];
+  materials: FeedMaterial[];
 };
 
 const globalForComercial = globalThis as unknown as {
@@ -29,12 +35,31 @@ const globalForComercial = globalThis as unknown as {
 };
 
 function createStore(): StoreShape {
+  const persisted = readPersistedState();
   return {
-    equipment: FROTA_COMERCIAL_SEED.map((e) => ({ ...e })),
-    proposals: [],
-    messages: [],
-    exclusivityLog: [],
+    equipment: FROTA_COMERCIAL_SEED.map((e) => ({ ...e, contactReleased: false })),
+    proposals: persisted.proposals,
+    messages: persisted.messages,
+    exclusivityLog: persisted.exclusivityLog,
+    subscriptions: persisted.subscriptions,
+    materials: persisted.materials,
   };
+}
+
+function persist(): void {
+  const current = store();
+  writePersistedState({
+    proposals: current.proposals,
+    messages: current.messages,
+    exclusivityLog: current.exclusivityLog,
+    subscriptions: current.subscriptions,
+    materials: current.materials,
+  });
+}
+
+/** Sem provedor real, a ficha pública nunca trata o contato como liberado. */
+function contactGateOpen(): boolean {
+  return false;
 }
 
 function store(): StoreShape {
@@ -49,6 +74,7 @@ function newId(prefix: string): string {
 }
 
 export function toPublicEquipment(eq: ComercialEquipment): PublicEquipment {
+  const released = contactGateOpen() && eq.contactReleased;
   const maskedFields = maskPublicContactFields(
     {
       phone: eq.phone,
@@ -57,16 +83,14 @@ export function toPublicEquipment(eq: ComercialEquipment): PublicEquipment {
       social: eq.social,
       website: eq.website,
     },
-    eq.contactReleased,
+    released,
   );
 
-  const description = eq.contactReleased
-    ? eq.description
-    : maskContactText(eq.description).sanitized;
+  const description = released ? eq.description : maskContactText(eq.description).sanitized;
   const observations =
     eq.observations == null
       ? undefined
-      : eq.contactReleased
+      : released
         ? eq.observations
         : maskContactText(eq.observations).sanitized;
 
@@ -88,7 +112,7 @@ export function toPublicEquipment(eq: ComercialEquipment): PublicEquipment {
     email: maskedFields.email ?? null,
     social: maskedFields.social ?? null,
     website: maskedFields.website ?? null,
-    contactReleased: eq.contactReleased,
+    contactReleased: released,
   };
 }
 
@@ -145,13 +169,16 @@ export function createProposal(input: CreateProposalInput):
     updatedAt: now,
   };
   store().proposals.unshift(proposal);
+  persist();
   return { ok: true, proposal: publicProposal(proposal), notesSanitized: notesResult.changed };
 }
 
 function publicProposal(p: ComercialProposal): ComercialProposal {
+  const released = contactGateOpen() && p.contactReleased;
   return {
     ...p,
-    notes: p.contactReleased ? p.notes : maskContactText(p.notes).sanitized,
+    contactReleased: released,
+    notes: released ? p.notes : maskContactText(p.notes).sanitized,
   };
 }
 
@@ -213,13 +240,14 @@ export function acceptProposal(input: AcceptProposalInput):
   raw.exclusivityActorId = input.actorId;
   raw.updatedAt = now;
   store().exclusivityLog.push(record);
+  persist();
 
   return { ok: true, proposal: publicProposal(raw), exclusivity: record };
 }
 
 /**
- * Liberação após formalização / pagamento Pix —
- * revela contatos apenas para aquela proposta/equipamento.
+ * O gate de contato fica fechado. `formalize` e o Pix simulado não confirmam
+ * pagamento e não revelam telefone, WhatsApp, e-mail, @usuário nem link.
  */
 export function formalizeAndReleaseContacts(proposalId: string):
   | { ok: true; proposal: ComercialProposal; equipment: PublicEquipment }
@@ -228,28 +256,11 @@ export function formalizeAndReleaseContacts(proposalId: string):
   if (!raw) {
     return { ok: false, error: "proposal_not_found", message: "Proposta não encontrada." };
   }
-  if (!raw.exclusivityAccepted) {
-    return {
-      ok: false,
-      error: "exclusivity_required",
-      message: "Aceite de exclusividade necessário antes da liberação de contatos.",
-    };
-  }
-  raw.status = "formalizada";
-  raw.contactReleased = true;
-  raw.pixPaid = true;
-  raw.updatedAt = new Date().toISOString();
-
-  const eq = store().equipment.find((e) => e.id === raw.equipmentId);
-  if (eq) {
-    eq.contactReleased = true;
-    eq.status = "reservado";
-  }
-
   return {
-    ok: true,
-    proposal: publicProposal(raw),
-    equipment: eq ? toPublicEquipment(eq) : (null as unknown as PublicEquipment),
+    ok: false,
+    error: "payment_not_confirmed",
+    message:
+      "Contato bloqueado. A liberação só ocorre depois de pagamento confirmado por um provedor real. Formalize e o Pix simulado não abrem o gate.",
   };
 }
 
@@ -283,28 +294,113 @@ export function postMessage(input: PostMessageInput):
     proposalId: input.proposalId,
     senderId: input.senderId,
     senderRole: input.senderRole,
-    body: proposal.contactReleased ? input.body : result.sanitized,
+    body: result.sanitized,
     createdAt: new Date().toISOString(),
-    sanitized: result.changed && !proposal.contactReleased,
-    blockedAttempt: result.blocked && !proposal.contactReleased,
+    sanitized: result.changed,
+    blockedAttempt: result.blocked,
   };
   store().messages.push(msg);
+  persist();
   return { ok: true, message: msg };
 }
 
 export function listMessages(proposalId: string): ComercialMessage[] {
-  const proposal = store().proposals.find((p) => p.id === proposalId);
-  const released = proposal?.contactReleased ?? false;
   return store()
     .messages.filter((m) => m.proposalId === proposalId)
-    .map((m) =>
-      released
-        ? m
-        : {
-            ...m,
-            body: maskContactText(m.body).sanitized,
-          },
-    );
+    .map((m) => ({
+      ...m,
+      body: maskContactText(m.body).sanitized,
+    }));
+}
+
+export function listMaterials(): FeedMaterial[] {
+  return store().materials.map((item) => ({ ...item }));
+}
+
+export function updateMaterialDensity(id: string, densityTPerM3: number):
+  | { ok: true; material: FeedMaterial }
+  | { ok: false; error: string; message: string } {
+  if (!isFeedMaterialId(id)) {
+    return { ok: false, error: "material_not_found", message: "Minério não cadastrado." };
+  }
+  const density = Number(densityTPerM3);
+  if (!Number.isFinite(density) || density <= 0 || density > 30) {
+    return { ok: false, error: "invalid_density", message: "Informe uma densidade aparente maior que zero." };
+  }
+  const material = store().materials.find((item) => item.id === id);
+  if (!material) {
+    return { ok: false, error: "material_not_found", message: "Minério não cadastrado." };
+  }
+  material.densityTPerM3 = Math.round(density * 1000) / 1000;
+  persist();
+  return { ok: true, material: { ...material } };
+}
+
+export function listSubscriptions(actorId: string): ComercialSubscription[] {
+  return store()
+    .subscriptions.filter((item) => item.actorId === actorId)
+    .map((item) => ({ ...item, paymentConfirmed: false }));
+}
+
+export function createSubscription(input: { actorId: string; planId: ComercialPlanId }):
+  | { ok: true; subscription: ComercialSubscription }
+  | { ok: false; error: string; message: string; subscription?: ComercialSubscription } {
+  const actorId = input.actorId.trim();
+  if (!actorId) {
+    return { ok: false, error: "actor_required", message: "Identifique o cliente para registrar a assinatura." };
+  }
+  let plan;
+  try {
+    plan = getComercialPlan(input.planId);
+  } catch {
+    return { ok: false, error: "unknown_plan", message: "Plano comercial desconhecido." };
+  }
+  const current = store().subscriptions.find((item) => item.actorId === actorId && item.status === "active");
+  if (current) {
+    return {
+      ok: false,
+      error: "subscription_active",
+      message: "Já existe uma assinatura ativa. Cancele a recorrência antes de registrar outra.",
+      subscription: { ...current, paymentConfirmed: false },
+    };
+  }
+  const now = new Date().toISOString();
+  const subscription: ComercialSubscription = {
+    id: newId("sub"),
+    actorId,
+    planId: plan.id,
+    planName: plan.name,
+    priceMonthlyBrl: plan.priceMonthlyBrl,
+    status: "active",
+    paymentConfirmed: false,
+    createdAt: now,
+    canceledAt: null,
+  };
+  store().subscriptions.unshift(subscription);
+  persist();
+  return { ok: true, subscription };
+}
+
+export function cancelSubscription(input: { actorId: string; subscriptionId: string }):
+  | { ok: true; subscription: ComercialSubscription }
+  | { ok: false; error: string; message: string } {
+  const subscription = store().subscriptions.find(
+    (item) => item.id === input.subscriptionId && item.actorId === input.actorId,
+  );
+  if (!subscription) {
+    return { ok: false, error: "subscription_not_found", message: "Assinatura não encontrada para este cliente." };
+  }
+  if (subscription.status !== "canceled") {
+    subscription.status = "canceled";
+    subscription.canceledAt = new Date().toISOString();
+    subscription.paymentConfirmed = false;
+    persist();
+  }
+  return { ok: true, subscription: { ...subscription, paymentConfirmed: false } };
+}
+
+export function resetComercialStoreForTests(): void {
+  globalForComercial.__lenoComercialStore = undefined;
 }
 
 export function listExclusivityLog(): ExclusivityAcceptanceRecord[] {

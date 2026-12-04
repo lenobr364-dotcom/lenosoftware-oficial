@@ -24,7 +24,7 @@ export type ComercialPlan = {
 export const COMERCIAL_PLANS: readonly ComercialPlan[] = [
   {
     id: "operador_locador",
-    name: "Plano Operação",
+    name: "Operador/Locador",
     priceMonthlyBrl: 497,
     maxMobileSets: 5,
     unlimitedCalculators: true,
@@ -40,7 +40,7 @@ export const COMERCIAL_PLANS: readonly ComercialPlan[] = [
   },
   {
     id: "frota_enterprise",
-    name: "Plano Enterprise",
+    name: "Frota Enterprise",
     priceMonthlyBrl: 1490,
     maxMobileSets: null,
     unlimitedCalculators: true,

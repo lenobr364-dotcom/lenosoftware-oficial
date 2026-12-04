@@ -282,6 +282,18 @@ export function DashboardRestrictedLayout({ locale, children }: { locale: string
             </span>
             <span className="leading-snug">{t("sidebarNavFrota")}</span>
           </Link>
+          <Link href="/britagrid/custos" className={navBtnClass(false)}>
+            <span className={iconWrap(false)} aria-hidden>
+              <Scale className="h-[1.125rem] w-[1.125rem] stroke-[1.75]" />
+            </span>
+            <span className="leading-snug">{t("sidebarNavCustos")}</span>
+          </Link>
+          <Link href="/britagrid/assinatura" className={navBtnClass(false)}>
+            <span className={iconWrap(false)} aria-hidden>
+              <ScrollText className="h-[1.125rem] w-[1.125rem] stroke-[1.75]" />
+            </span>
+            <span className="leading-snug">{t("sidebarNavAssinatura")}</span>
+          </Link>
           <NavSectionLabel>{t("sidebarSectionOperations")}</NavSectionLabel>
           <Link
             href="/dashboard/admin-monitor"

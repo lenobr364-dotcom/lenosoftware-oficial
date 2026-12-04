@@ -713,7 +713,9 @@
     "homeQuickDigitalLabDesc": "Workbench Lumen Nexus em glass — inventário, canvas de formulação e controles avançados.",
     "sidebarSectionBritagrid": "BritaGrid",
     "sidebarNavBritagrid": "BritaGrid",
-    "sidebarNavFrota": "Frota móvel"
+    "sidebarNavFrota": "Frota móvel",
+    "sidebarNavCustos": "Custos de britagem",
+    "sidebarNavAssinatura": "Assinatura"
   },
   "LanguageSelector": {
     "selectRegion": "Selecionar Região"
@@ -1837,6 +1839,40 @@
         "name": "Peneira horizontal de dois decks",
         "description": "Peneira horizontal de dois decks sobre esteiras, movimento elíptico, para acabamento das frações médias."
       }
-    }
+    },
+    "navCustos": "Custos",
+    "navAssinatura": "Assinatura",
+    "metaTitleCustos": "Custos de britagem — R$/m³, R$/t e R$/h | Leno.Software",
+    "metaDescriptionCustos": "Tela de custos da britagem móvel com densidade aparente e minérios cadastrados. Leno.Software.",
+    "metaTitleAssinatura": "Operador/Locador e Frota Enterprise | Leno.Software",
+    "metaDescriptionAssinatura": "Assinatura e cancelamento self-service dos planos em reais. O contato segue bloqueado sem provedor real.",
+    "custosEyebrow": "Custo de produção",
+    "custosTitle": "R$/m³, R$/t e R$/h",
+    "custosLead": "Escolha um minério cadastrado. A densidade entra no campo e pode ser ajustada. R$/t e R$/h continuam nas fórmulas já existentes. R$/m³ é o R$/t vezes a densidade aparente.",
+    "custosMaterial": "Minério cadastrado",
+    "custosDensity": "Densidade aparente (t/m³)",
+    "custosRental": "Locação (R$)",
+    "custosExtras": "Extras (R$)",
+    "custosHours": "Horas de máquina",
+    "custosTons": "Toneladas",
+    "custosSubmit": "Calcular",
+    "custosSaveDensity": "Salvar densidade cadastrada",
+    "custosSaved": "Densidade salva para este minério.",
+    "custosLoadError": "Não foi possível carregar os minérios cadastrados.",
+    "custosInvalid": "Revise os números e tente de novo.",
+    "custosTotal": "Total",
+    "custosPerHour": "R$/h",
+    "custosPerTon": "R$/t",
+    "custosPerCubic": "R$/m³",
+    "assinaturaEyebrow": "Self-service",
+    "assinaturaTitle": "Operador/Locador e Frota Enterprise",
+    "assinaturaLead": "Registre o plano mensal e cancele a recorrência aqui. São os planos em reais, não os planos ChemVault em dólar.",
+    "assinaturaPaymentClosed": "Não há provedor de pagamento real nesta tela. A assinatura fica registrada, o pagamento não é confirmado e o contato da frota continua bloqueado.",
+    "assinaturaLoadError": "Não foi possível atualizar a assinatura.",
+    "assinaturaActive": "Recorrência ativa",
+    "assinaturaUnpaid": "Pagamento não confirmado.",
+    "assinaturaCancel": "Cancelar recorrência",
+    "assinaturaPerMonth": "/mês",
+    "assinaturaSubscribe": "Registrar assinatura"
   }
 }

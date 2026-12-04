@@ -60,7 +60,7 @@ export function getExclusivityTerms(): {
       {
         id: "release",
         title: "5. Liberação de contatos",
-        body: "Telefones, WhatsApp, e-mails e perfis sociais só são revelados após aceite formal dos termos, pagamento (Pix/checkout) e liberação explícita autorizada pela plataforma.",
+        body: "Telefone, WhatsApp, e-mail, @usuário e links só são revelados depois de pagamento confirmado por um provedor real. Aceite com formalize ou Pix simulado não libera contato. Enquanto não houver essa confirmação, o gate permanece fechado.",
       },
     ],
   };

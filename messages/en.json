@@ -713,7 +713,9 @@
     "executiveLogout": "Logout",
     "sidebarSectionBritagrid": "BritaGrid",
     "sidebarNavBritagrid": "BritaGrid",
-    "sidebarNavFrota": "Mobile fleet"
+    "sidebarNavFrota": "Mobile fleet",
+    "sidebarNavCustos": "Crushing costs",
+    "sidebarNavAssinatura": "Subscription"
   },
   "LanguageSelector": {
     "selectRegion": "Select Region"
@@ -1837,6 +1839,40 @@
         "name": "Two-deck horizontal screen",
         "description": "Tracked horizontal two-deck screen with elliptical motion, for finishing mid sizes at the end of the mobile circuit."
       }
-    }
+    },
+    "navCustos": "Costs",
+    "navAssinatura": "Subscription",
+    "metaTitleCustos": "Crushing costs — R$/m³, R$/t and R$/h | Leno.Software",
+    "metaDescriptionCustos": "Cost screen for mobile crushing with apparent density and registered ores. Leno.Software.",
+    "metaTitleAssinatura": "Operador/Locador and Frota Enterprise | Leno.Software",
+    "metaDescriptionAssinatura": "Self-service subscription for the BRL plans. Contact stays locked until a real payment provider confirms.",
+    "custosEyebrow": "Production cost",
+    "custosTitle": "R$/m³, R$/t and R$/h",
+    "custosLead": "Pick a registered ore. The density field fills from that record and can be edited. R$/t and R$/h keep the existing formulas. R$/m³ is R$/t times apparent density.",
+    "custosMaterial": "Registered ore",
+    "custosDensity": "Apparent density (t/m³)",
+    "custosRental": "Rental (R$)",
+    "custosExtras": "Extras (R$)",
+    "custosHours": "Machine hours",
+    "custosTons": "Tons",
+    "custosSubmit": "Calculate",
+    "custosSaveDensity": "Save registered density",
+    "custosSaved": "Density saved for this ore.",
+    "custosLoadError": "Could not load the registered ores.",
+    "custosInvalid": "Check the numbers and try again.",
+    "custosTotal": "Total",
+    "custosPerHour": "R$/h",
+    "custosPerTon": "R$/t",
+    "custosPerCubic": "R$/m³",
+    "assinaturaEyebrow": "Self-service",
+    "assinaturaTitle": "Operador/Locador and Frota Enterprise",
+    "assinaturaLead": "Register the monthly plan and cancel the recurrence here. These are the BRL plans, not the ChemVault USD plans.",
+    "assinaturaPaymentClosed": "There is no real payment provider on this screen. The subscription is recorded, payment stays unconfirmed, and fleet contact stays locked.",
+    "assinaturaLoadError": "Could not update the subscription.",
+    "assinaturaActive": "Active recurrence",
+    "assinaturaUnpaid": "Payment not confirmed.",
+    "assinaturaCancel": "Cancel recurrence",
+    "assinaturaPerMonth": "/month",
+    "assinaturaSubscribe": "Register subscription"
   }
 }

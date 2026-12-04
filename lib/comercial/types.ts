@@ -69,6 +69,21 @@ export type ComercialProposal = {
   updatedAt: string;
 };
 
+export type ComercialSubscriptionStatus = "active" | "canceled";
+
+export type ComercialSubscription = {
+  id: string;
+  actorId: string;
+  planId: "operador_locador" | "frota_enterprise";
+  planName: string;
+  priceMonthlyBrl: number;
+  status: ComercialSubscriptionStatus;
+  /** Permanece falso enquanto não houver confirmação de um provedor real. */
+  paymentConfirmed: boolean;
+  createdAt: string;
+  canceledAt: string | null;
+};
+
 export type ComercialMessage = {
   id: string;
   proposalId: string;

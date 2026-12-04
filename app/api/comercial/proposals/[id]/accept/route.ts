@@ -56,13 +56,6 @@ export async function POST(
           scope: "comercial.proposals.accept.POST",
         });
       }
-      return NextResponse.json({
-        ok: true,
-        proposal: released.proposal,
-        equipment: released.equipment,
-        exclusivity: accepted.exclusivity,
-        contactsReleased: true,
-      });
     }
 
     return NextResponse.json({
@@ -70,7 +63,8 @@ export async function POST(
       proposal: accepted.proposal,
       exclusivity: accepted.exclusivity,
       contactsReleased: false,
-      notice: "Exclusividade aceita. Contatos liberam após formalização/pagamento Pix.",
+      notice:
+        "Exclusividade aceita. O contato continua oculto até um pagamento confirmado por provedor real.",
     });
   } catch (cause) {
     return jsonApiError(500, {
