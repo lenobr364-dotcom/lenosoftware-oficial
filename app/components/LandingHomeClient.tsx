@@ -183,7 +183,7 @@ export function LandingHomeClient({ formulas: initialFormulas = [] }: Props) {
                         "[filter:drop-shadow(0_0_42px_rgba(212,175,55,0.14))_drop-shadow(0_0_96px_rgba(212,175,55,0.07))_drop-shadow(0_1px_0_rgba(255,255,255,0.15))]",
                       ].join(" ")}
                     >
-                      ChemVault Global
+                      Schönwald Global
                     </h1>
                     <p className="mx-auto max-w-2xl text-pretty text-[0.9375rem] font-normal leading-[1.72] tracking-[0.012em] text-neutral-400/78 antialiased md:text-base md:leading-[1.74] md:tracking-[0.01em] md:text-neutral-400/82">
                       {t("gate.heroLead")}

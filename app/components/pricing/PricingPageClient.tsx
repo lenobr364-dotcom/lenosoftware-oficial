@@ -5,8 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { EXPECTED_LENO_CNPJ } from "@/lib/anti-disintermediation/exclusivity-terms";
 import { localeTagForFormat } from "@/lib/market-scalability-fx";
 import { pricingCheckoutErrorMessage } from "@/lib/pricing/checkout-error-messages";
-import type { PlanTierId } from "@/lib/pricing/plans";
-import type { PricingCurrency } from "@/lib/pricing/plans";
+import { planBilling, type PlanTierId, type PricingCurrency } from "@/lib/pricing/plans";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import toast from "react-hot-toast";
@@ -173,25 +172,25 @@ export function PricingPageClient({
   const cards: PricingCardSpec[] = [
     {
       id: "standard",
-      name: "Plano Startup",
-      tagline: "Para laboratórios pequenos que precisam licenciar com segurança.",
-      bullets: ["Licenciamento de até 3 fórmulas", "Acesso ao cofre e trilha de auditoria", "Suporte essencial (horário comercial)"],
-      cta: { label: "Começar agora", kind: "stripe" },
+      name: "Licença Individual",
+      tagline: "Licença de uso industrial e comercial de 1 formulação documentada.",
+      bullets: ["1 formulação documentada", "Ficha técnica", "Parâmetros de processo", "Licença não exclusiva · Brasil e exterior"],
+      cta: { label: "Licenciar 1 formulação", kind: "stripe" },
     },
     {
       id: "global",
-      name: "Plano Industrial",
-      tagline: "O mais vendido para operação contínua e escala global.",
-      badge: "Mais vendido · Blindagem Premium",
+      name: "Pacote Completo",
+      tagline: "Licenciamento completo do acervo de 11 formulações documentadas.",
+      badge: "11 formulações",
       highlight: true,
-      bullets: ["Licenciamento ilimitado", "Suporte técnico 24/7", "Selo de Blindagem Premium", "Governança e rastreabilidade avançadas"],
-      cta: { label: "Assinar Industrial", kind: "stripe" },
+      bullets: ["11 formulações documentadas", "Fichas técnicas", "Parâmetros de processo", "Licença não exclusiva · Brasil e exterior"],
+      cta: { label: "Licenciar pacote completo", kind: "stripe" },
     },
     {
       id: "enterprise",
-      name: "Plano Enterprise",
-      tagline: "Personalizado para multinacionais e requisitos regulatórios.",
-      bullets: ["Contrato sob medida (SLA, compliance, regiões)", "Integrações e políticas avançadas", "Gestão dedicada (opcional)"],
+      name: "Implantação & Consultoria Industrial",
+      tagline: "Adequação de planta e controle de qualidade, sob consulta.",
+      bullets: ["A partir de US$ 3.500", "Adequação de planta", "Controle de qualidade", "Escopo definido sob consulta"],
       cta: { label: "Falar com um Consultor", kind: "consultant" },
     },
   ];
@@ -207,7 +206,7 @@ export function PricingPageClient({
       <div className="relative z-10 mx-auto max-w-6xl">
         <header className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[#D4AF37]/80">ChemVault Global · Pricing</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[#D4AF37]/80">Schönwald Global · Pricing</p>
             <h1 className="mt-4 bg-gradient-to-r from-white via-white to-gray-500 bg-clip-text text-3xl font-black uppercase italic tracking-tighter text-transparent md:text-5xl">
               Planos para blindar e licenciar suas fórmulas
             </h1>
@@ -217,7 +216,7 @@ export function PricingPageClient({
             <p className="mt-3 text-xs text-gray-500">
               Região detectada: <span className="text-gray-300">{countryLabel(countryIso2, locale)}</span> · moeda destaque:{" "}
               <span className="text-gray-200">
-                {highlightCurrency} {formatMoney(amountFor(byId.get("global") ?? plans[0]!, highlightCurrency), highlightCurrency, locale)} / mês
+                {highlightCurrency} {formatMoney(amountFor(byId.get("global") ?? plans[0]!, highlightCurrency), highlightCurrency, locale)} · pacote completo, pagamento único
               </span>
             </p>
           </div>
@@ -250,6 +249,7 @@ export function PricingPageClient({
           {cards.map((c) => {
             const p = byId.get(c.id);
             const price = p ? formatMoney(amountFor(p, highlightCurrency), highlightCurrency, locale) : "—";
+            const billing = planBilling(c.id);
             return (
               <PlanCardPulse key={c.id} planId={c.id}>
                 <article
@@ -277,9 +277,15 @@ export function PricingPageClient({
                   </div>
 
                   <div className="mt-6 rounded-2xl border border-white/10 bg-black/30 p-4">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gray-500">Preço mensal</p>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gray-500">
+                      {billing === "quote" ? "A partir de" : "Licenciamento técnico"}
+                    </p>
                     <p className="mt-3 text-3xl font-black tabular-nums tracking-tight text-white">{price}</p>
-                    <p className="mt-2 text-xs text-gray-500">Cobrança recorrente · cancelamento a qualquer momento</p>
+                    <p className="mt-2 text-xs text-gray-500">
+                      {billing === "quote"
+                        ? "Sob consulta · adequação de planta e controle de qualidade"
+                        : "Pagamento único · licença não exclusiva · Brasil e exterior"}
+                    </p>
                   </div>
 
                   <ul className="mt-6 space-y-3 text-sm text-gray-300">
@@ -329,7 +335,7 @@ export function PricingPageClient({
                         onClick={() => {
                           toast("Consultoria premium: deixe seu contato e te chamamos em seguida.");
                           window.location.href =
-                            "mailto:consultor@chemvault.global?subject=ChemVault%20Global%20-%20Consultoria%20Enterprise";
+                            "mailto:consultor@chemvault.global?subject=Sch%C3%B6nwald%20Global%20-%20Consultoria%20Enterprise";
                         }}
                         className="w-full rounded-2xl border border-[#D4AF37]/65 bg-[#D4AF37]/15 px-4 py-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#D4AF37] transition hover:border-[#D4AF37]/85 hover:bg-[#D4AF37]/20 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/25"
                       >
@@ -345,14 +351,14 @@ export function PricingPageClient({
 
         <footer className="mt-14 rounded-[2rem] border border-white/10 bg-white/[0.04] px-7 py-10 text-center shadow-[0_24px_80px_rgba(0,0,0,0.5)] backdrop-blur-2xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-gray-500">Parceria</p>
-          <p className="mt-3 text-sm text-gray-400">Leno César &amp; Lumen Onel</p>
+          <p className="mt-3 text-sm text-gray-400">Leno.Software</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <button
               type="button"
               onClick={() => {
                 toast("Consultor ChemVault: abrindo canal de contato…");
                 window.location.href =
-                  "mailto:consultor@chemvault.global?subject=ChemVault%20Global%20-%20Falar%20com%20um%20Consultor";
+                  "mailto:consultor@chemvault.global?subject=Sch%C3%B6nwald%20Global%20-%20Falar%20com%20um%20Consultor";
               }}
               className="inline-flex items-center justify-center rounded-2xl border border-[#D4AF37]/70 bg-[#D4AF37]/15 px-6 py-3 text-xs font-semibold uppercase tracking-[0.24em] text-[#D4AF37] transition hover:border-[#D4AF37]/90 hover:bg-[#D4AF37]/20 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/25"
             >
@@ -365,7 +371,9 @@ export function PricingPageClient({
               Voltar para a landing
             </Link>
           </div>
-          <p className="mt-8 text-xs text-gray-600">ChemVault Global · licenciamento, custódia e blindagem de dados.</p>
+          <p className="mt-8 text-xs text-gray-600">
+            Schönwald Global · Leno.Software / BIJU Fábrica Ltda · CNPJ 36.962.878/0001-55 · Barra do Garças - MT
+          </p>
         </footer>
       </div>
     </main>

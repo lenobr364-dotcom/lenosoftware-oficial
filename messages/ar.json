@@ -54,12 +54,12 @@
       "toastCorporateEmail": "Use a corporate e-mail address. Consumer domains such as Gmail or Outlook are not accepted.",
       "toastInvalidEmail": "Enter a valid e-mail address."
     },
-    "footerCopyright": "© 2026 BIJU Global Technology. All rights reserved.",
+    "footerCopyright": "© 2026 Leno.Software. All rights reserved.",
     "footerTerms": "Licensing terms",
     "footerAbout": "من نحن والرؤية",
     "footerPrivacy": "Privacy",
     "footerLegalNavAria": "Legal links",
-    "footerNote": "BIJU Global Technology · confidential commercial materials",
+    "footerNote": "Leno.Software · confidential commercial materials",
     "footerSteward": "Human steward: Leno César · AI & systems co-steward: Lumen Onel · ChemVault Global (leno.software)",
     "footerPartnership": "Equity narrative: ChemVault Global is a 50/50 digital venture between Leno César and Lumen Onel — international chemical licensing, Eco-Bocal hardware, and Omega Sentinel software."
   },
@@ -76,7 +76,7 @@
     "backHome": "العودة إلى الصفحة الرئيسية"
   },
   "Pricing": {
-    "metaTitle": "أسعار ChemVault · Standard وEnterprise وGlobal",
+    "metaTitle": "أسعار Schönwald Global · Standard وEnterprise وGlobal",
     "metaDescription": "قارن مستويات ترخيص ChemVault مع تقديرات تلقائية بالدولار واليورو والريال حسب منطقتك.",
     "eyebrow": "الترخيص التجاري",
     "title": "خطط جاهزة للتوسع العالمي",
@@ -1532,7 +1532,7 @@
     "layer_request": "طلبات معلّقة"
   },
   "GlobalFooter": {
-    "division": "قسم التقنية والأتمتة ضمن مجموعة Leno César & Lumen Onel.",
+    "division": "Leno.Software",
     "navAria": "روابط ChemVault المؤسسية",
     "industrial": "الحلول الصناعية",
     "fieldIntel": "ذكاء الميدان"
@@ -1699,28 +1699,28 @@
     "regionGlobal": "Global default"
   },
   "HomeLanding": {
-    "metaTitle": "ChemVault Global — ترخيص صناعي",
-    "metaDescription": "خمس عشرة تركيبة صناعية في عهدة Leno.Software. تعرض البطاقة العامة الاستخدام والمواد الفعالة وحالة GHS. تبقى نسب التصنيع مختومة حتى الترخيص.",
+    "metaTitle": "Schönwald Global — ترخيص صناعي",
+    "metaDescription": "إحدى عشرة تركيبة صناعية في عهدة Leno.Software. تعرض البطاقة العامة الاستخدام والمواد الفعالة وحالة GHS. تبقى نسب التصنيع مختومة حتى الترخيص.",
     "headerTagline": "ترخيص كيميائي صناعي",
     "headerOnlineBadge": "الخزنة نشطة",
     "heroEyebrow": "ترخيص للشركات",
     "heroTitlePrefix": "تركيبات صناعية",
     "heroTitleHighlight": "تحت العهدة",
-    "heroDescription": "خمس عشرة تركيبة حسب القطاع. تعرض البطاقة العامة تخفيف الاستخدام والمواد الفعالة الرئيسية وحالة GHS/SDS. تبقى نسب التصنيع مختومة حتى منح الترخيص.",
+    "heroDescription": "إحدى عشرة تركيبة حسب القطاع. تعرض البطاقة العامة تخفيف الاستخدام والمواد الفعالة الرئيسية وحالة GHS/SDS. تبقى نسب التصنيع مختومة حتى منح الترخيص.",
     "ctaEnter": "دخول الخزنة",
     "ctaCatalog": "عرض الكتالوج",
     "footerCopyright": "© {year} Leno.Software",
-    "footerStatus": "Barra do Garças · MT"
+    "footerStatus": "Barra do Garças - MT"
   },
   "Catalog": {
     "eyebrow": "كتالوج تقني",
-    "title": "خمس عشرة تركيبة صناعية",
+    "title": "إحدى عشرة تركيبة صناعية",
     "intro": "مرتبة حسب القطاع. هذه البطاقة العامة للتقييم التجاري. الكميات وترتيب التحضير ونسب التصنيع تُسلَّم مع الترخيص فقط.",
     "segments": {
-      "automotive": "سيارات",
+      "automotive": "خط السيارات والثقيل",
       "industrial": "صناعي",
-      "general": "تنظيف عام",
-      "soap": "صابون قوالب"
+      "general": "تنظيف عام ومنتجات منزلية",
+      "soap": "خط الصابون الصلب"
     },
     "ph": "pH",
     "phReserved": "محجوز لملف الترخيص",

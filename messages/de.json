@@ -54,12 +54,12 @@
       "toastCorporateEmail": "Bitte verwenden Sie eine geschäftliche E-Mail-Adresse. Consumer-Domains wie Gmail oder Outlook werden nicht akzeptiert.",
       "toastInvalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein."
     },
-    "footerCopyright": "© 2026 BIJU Global Technology. Alle Rechte vorbehalten.",
+    "footerCopyright": "© 2026 Leno.Software. Alle Rechte vorbehalten.",
     "footerTerms": "Lizenzbedingungen",
     "footerAbout": "Über uns & Vision",
     "footerPrivacy": "Datenschutz",
     "footerLegalNavAria": "Rechtliche Links",
-    "footerNote": "BIJU Global Technology · vertrauliche kommerzielle Unterlagen",
+    "footerNote": "Leno.Software · vertrauliche kommerzielle Unterlagen",
     "footerSteward": "Menschlicher Steward: Leno César · KI- & System-Co-Steward: Lumen Onel · ChemVault Global (leno.software)",
     "footerPartnership": "Equity-Narrativ: ChemVault Global ist ein digitales 50/50-Unternehmen von Leno César und Lumen Onel — internationales Chemielicensing, Eco-Bocal-Hardware und Omega-Sentinel-Software."
   },
@@ -76,7 +76,7 @@
     "backHome": "Zurück zur Landingpage"
   },
   "Pricing": {
-    "metaTitle": "ChemVault Preise · Standard, Enterprise & Global",
+    "metaTitle": "Schönwald Global Preise · Standard, Enterprise & Global",
     "metaDescription": "ChemVault-Stufen mit automatischen USD-, EUR- und BRL-Schätzungen nach Region vergleichen.",
     "eyebrow": "Kommerzielles Licensing",
     "title": "Pläne für den globalen Rollout",
@@ -1532,7 +1532,7 @@
     "layer_request": "Offene Anfragen"
   },
   "GlobalFooter": {
-    "division": "Eine Technologie- und Automatisierungsdivision der Gruppe Leno César & Lumen Onel.",
+    "division": "Leno.Software",
     "navAria": "Institutionelle ChemVault-Links",
     "industrial": "Industrielle Lösungen",
     "fieldIntel": "Feldintelligenz"
@@ -1699,28 +1699,28 @@
     "regionGlobal": "Global default"
   },
   "HomeLanding": {
-    "metaTitle": "ChemVault Global — Industrielle Lizenzierung",
-    "metaDescription": "Fünfzehn industrielle Formulierungen in Verwahrung von Leno.Software. Das öffentliche Blatt zeigt Anwendung, Wirkstoffe und GHS-Status. Herstellungsverhältnisse bleiben bis zur Lizenz versiegelt.",
+    "metaTitle": "Schönwald Global — Industrielle Lizenzierung",
+    "metaDescription": "Elf industrielle Formulierungen in Verwahrung von Leno.Software. Das öffentliche Blatt zeigt Anwendung, Wirkstoffe und GHS-Status. Herstellungsverhältnisse bleiben bis zur Lizenz versiegelt.",
     "headerTagline": "Industrielle Chemielizenzierung",
     "headerOnlineBadge": "Tresor aktiv",
     "heroEyebrow": "B2B-Lizenzierung",
     "heroTitlePrefix": "Industrielle Formulierungen",
     "heroTitleHighlight": "unter Verwahrung",
-    "heroDescription": "Fünfzehn Formulierungen nach Segment. Das öffentliche Blatt zeigt Gebrauchverdünnung, Hauptwirkstoffe und den GHS/SDS-Status. Herstellungsverhältnisse bleiben bis zur Lizenz versiegelt.",
+    "heroDescription": "Elf Formulierungen nach Segment. Das öffentliche Blatt zeigt Gebrauchverdünnung, Hauptwirkstoffe und den GHS/SDS-Status. Herstellungsverhältnisse bleiben bis zur Lizenz versiegelt.",
     "ctaEnter": "Tresor öffnen",
     "ctaCatalog": "Katalog ansehen",
     "footerCopyright": "© {year} Leno.Software",
-    "footerStatus": "Barra do Garças · MT"
+    "footerStatus": "Barra do Garças - MT"
   },
   "Catalog": {
     "eyebrow": "Technischer Katalog",
-    "title": "Fünfzehn industrielle Formulierungen",
+    "title": "Elf industrielle Formulierungen",
     "intro": "Nach Segment geordnet. Dieses öffentliche Blatt dient der kommerziellen Prüfung. Mengen, Herstellungsreihenfolge und Verhältnisse werden nur mit der Lizenz freigegeben.",
     "segments": {
-      "automotive": "Automobil",
+      "automotive": "Automobil- und Schwerlastlinie",
       "industrial": "Industrie",
-      "general": "Allgemeine Reinigung",
-      "soap": "Stückseifen"
+      "general": "Allgemeine Reinigung und Haushaltsprodukte",
+      "soap": "Feste Seifenlinie"
     },
     "ph": "pH",
     "phReserved": "Dem lizenzierten Dossier vorbehalten",

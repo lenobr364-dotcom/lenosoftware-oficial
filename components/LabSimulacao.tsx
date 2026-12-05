@@ -109,7 +109,7 @@ export default function LabSimulacao() {
           </div>
 
           {results.length > 0 && (
-            <StabilityReport formulaName="Sabão Glicerinado Premium" data={results} />
+            <StabilityReport formulaName="Solupan Alcalino Forte" data={results} />
           )}
         </div>
       </div>

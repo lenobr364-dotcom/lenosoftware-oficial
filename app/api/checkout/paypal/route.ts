@@ -34,7 +34,10 @@ export async function POST(request: NextRequest) {
       cancelUrl: `${baseUrl}/${locale}/pricing?checkout=cancel`,
     });
     return NextResponse.json({ ok: true, url });
-  } catch {
+  } catch (error: unknown) {
+    if (error instanceof Error && error.message === "quote_only") {
+      return NextResponse.json({ ok: false, error: "quote_only" }, { status: 400 });
+    }
     return NextResponse.json({ ok: false, error: "paypal_checkout_failed" }, { status: 502 });
   }
 }

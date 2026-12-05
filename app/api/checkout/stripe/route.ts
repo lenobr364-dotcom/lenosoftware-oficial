@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 import { normalizeStripeCardErrorCode } from "@/lib/pricing/checkout-error-messages";
-import { PLAN_USD_MONTHLY, type PlanTierId } from "@/lib/pricing/plans";
+import { PLAN_USD_MONTHLY, planBilling, type PlanTierId } from "@/lib/pricing/plans";
 import { convertUsdTo } from "@/lib/pricing/fx-usd";
 import { checkoutPlanBodySchema } from "@/lib/validation/api-schemas";
 import { zodErrorResponse } from "@/lib/validation/zod-response";
@@ -37,18 +37,24 @@ export async function POST(request: NextRequest) {
   const cur = (parsed.data.currency ?? "USD").toLowerCase() as "usd" | "eur" | "brl";
   const plan = parsed.data.plan;
   const uiLocale = parsed.data.locale ?? "en";
+  if (planBilling(plan) === "quote") {
+    return NextResponse.json({ ok: false, error: "quote_only" }, { status: 400 });
+  }
+  const productName =
+    plan === "global"
+      ? "Schönwald Global · pacote completo (11 formulações)"
+      : "Schönwald Global · licença individual (1 formulação)";
 
   try {
     const session = await stripe.checkout.sessions.create({
-      mode: "subscription",
+      mode: "payment",
       line_items: [
         {
           price_data: {
             currency: cur,
             unit_amount: amountMinor(plan, cur),
-            recurring: { interval: "month" },
             product_data: {
-              name: `ChemVault · ${plan}`,
+              name: productName,
               metadata: { plan_tier: plan },
             },
           },

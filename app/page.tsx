@@ -81,7 +81,7 @@ const workflow = [
 const testimonials = [
   {
     quote:
-      "ChemVault Global helped us redesign our licensing model with exceptional precision, strategic clarity, and long-term scalability.",
+      "Schönwald Global helped us redesign our licensing model with exceptional precision, strategic clarity, and long-term scalability.",
     author: "Marcos Ribeiro",
     role: "CEO, NovaPulse",
   },
@@ -101,39 +101,27 @@ const testimonials = [
 
 const pricing = [
   {
-    name: "Foundation",
-    price: "$ 7.5k",
-    description: "Ideal for early-stage validation, MVP setup, and strategic market launch planning.",
-    features: [
-      "Premium landing experience",
-      "Operational dashboard",
-      "Core integrations",
-      "Priority support",
-    ],
+    name: "Licença Individual",
+    price: "US$ 1,490",
+    suffix: "1 formulação",
+    description: "Licença de uso industrial e comercial de uma formulação documentada, com ficha técnica e parâmetros de processo.",
+    features: ["1 formulação documentada", "Ficha técnica", "Parâmetros de processo", "Licença não exclusiva"],
     featured: false,
   },
   {
-    name: "Growth",
-    price: "$ 18k",
-    description: "Designed for organizations scaling high-value portfolios with operational precision.",
-    features: [
-      "Scalable architecture",
-      "Workflow automation",
-      "Advanced reporting",
-      "Full implementation support",
-    ],
+    name: "Pacote Completo",
+    price: "US$ 12,900",
+    suffix: "11 formulações",
+    description: "Licenciamento completo do acervo de 11 formulações documentadas, para Brasil e exterior.",
+    features: ["11 formulações documentadas", "Fichas técnicas", "Parâmetros de processo", "Licença não exclusiva"],
     featured: true,
   },
   {
-    name: "Enterprise",
-    price: "Custom",
-    description: "Tailored solutions for multinational operations, regulatory complexity, and long-term strategy.",
-    features: [
-      "Dedicated infrastructure",
-      "Advanced compliance controls",
-      "24/7 support",
-      "Strategic roadmap advisory",
-    ],
+    name: "Implantação & Consultoria",
+    price: "a partir de US$ 3,500",
+    suffix: "sob consulta",
+    description: "Adequação de planta e controle de qualidade, sob consulta, para a operação industrial.",
+    features: ["Adequação de planta", "Controle de qualidade", "Escopo sob consulta", "Brasil e exterior"],
     featured: false,
   },
 ];
@@ -170,7 +158,7 @@ export default function HomePage() {
               <Sparkles className="h-5 w-5 text-amber-100" />
             </div>
             <span className="text-sm font-semibold uppercase tracking-[0.35em] text-amber-100/90">
-              ChemVault Global
+              Schönwald Global
             </span>
           </div>
 
@@ -208,7 +196,7 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-6 max-w-2xl text-base leading-7 text-white/68 md:text-lg">
-              ChemVault Global delivers enterprise-grade platforms for licensing, compliance, visibility, and global expansion of premium chemical and formulation assets.
+              Schönwald Global delivers enterprise-grade platforms for licensing, compliance, visibility, and global expansion of premium chemical and formulation assets.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -534,7 +522,7 @@ export default function HomePage() {
               <p className="text-sm uppercase tracking-[0.3em] text-white/50">{plan.name}</p>
               <div className="mt-4 flex items-end gap-1">
                 <span className="text-4xl font-semibold text-white">{plan.price}</span>
-                <span className="pb-1 text-sm text-white/45">/ project</span>
+                <span className="pb-1 text-sm text-white/45">{plan.suffix}</span>
               </div>
               <p className="mt-3 text-sm leading-6 text-white/65">{plan.description}</p>
 
@@ -584,11 +572,11 @@ export default function HomePage() {
               </div>
               <div className="flex items-center gap-3 text-sm text-white/75">
                 <Phone className="h-4 w-4 text-amber-200" />
-                <span>CNPJ 36.962.878/0001-55</span>
+                <span>Leno.Software / BIJU Fábrica Ltda · CNPJ 36.962.878/0001-55</span>
               </div>
               <div className="flex items-center gap-3 text-sm text-white/75">
                 <MapPin className="h-4 w-4 text-amber-200" />
-                <span>Barra do Garças, MT · CEP 78600-412</span>
+                <span>Barra do Garças - MT · CEP 78600-412</span>
               </div>
             </div>
           </motion.div>

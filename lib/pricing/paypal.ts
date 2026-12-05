@@ -1,6 +1,6 @@
 import "server-only";
 
-import { PLAN_USD_MONTHLY, type PlanTierId } from "@/lib/pricing/plans";
+import { PLAN_USD_MONTHLY, planBilling, type PlanTierId } from "@/lib/pricing/plans";
 import { convertUsdTo } from "@/lib/pricing/fx-usd";
 
 export type PayPalCurrency = "USD" | "EUR" | "BRL";
@@ -50,6 +50,9 @@ export async function createPayPalCheckoutOrder(input: {
   returnUrl: string;
   cancelUrl: string;
 }): Promise<string> {
+  if (planBilling(input.plan) === "quote") {
+    throw new Error("quote_only");
+  }
   const token = await paypalAccessToken();
   const response = await fetch(`${paypalApiBase()}/v2/checkout/orders`, {
     method: "POST",
@@ -71,7 +74,7 @@ export async function createPayPalCheckoutOrder(input: {
       payment_source: {
         paypal: {
           experience_context: {
-            brand_name: "ChemVault Global",
+            brand_name: "Schönwald Global",
             user_action: "PAY_NOW",
             return_url: input.returnUrl,
             cancel_url: input.cancelUrl,

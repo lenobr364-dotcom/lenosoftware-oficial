@@ -23,39 +23,110 @@ export type FormulaRecord = {
   inventoryLiters: number;
 };
 
-export const FORMULAS: FormulaRecord[] = [
-  {
-    id: "solupan",
-    name: "Solupan",
-    code: "CV-SOL-001",
+const SEALED =
+  "Proporções de fabricação, ordem de preparo e parâmetros de processo permanecem selados até a licença. A ficha pública lista apenas os ativos principais e a diluição de uso.";
+
+function documentedFormula(
+  id: string,
+  name: string,
+  code: string,
+  actives: string,
+  usage: string,
+): FormulaRecord {
+  return {
+    id,
+    name,
+    code,
     license: "active",
-    lastUpdated: "2026-04-02T16:45:00.000Z",
+    lastUpdated: "2026-12-05T12:00:00.000Z",
     costPerLiter: 1.18,
     suggestedSalePrice: 2.22,
-    inventoryLiters: 8_750,
-    composition:
-      "Álcalis (hidróxido de sódio 2–4%), surfactante aniónico (LAS 8–12%), não iônicos (AE 3–7%), silicato de sódio 1–2%, solvente glycol éter 1–3%, corante e fragrância <1%, água q.s.p. Valores indicativos; lote sujeito a COA e especificação interna ChemVault.",
-    mixingInstructions:
-      "Diluir sempre o concentrado em água (nunca o inverso). Agitar 15–25 min até transparência; repousar 10 min antes de QC de viscosidade e pH (alvo típico 8,5–10,5 a 25 °C). Filtrar 50 µm antes do envase em linha classificada.",
-    safetyPrecautions:
-      "Corrosivo alcalino: evitar contacto com pele e olhos. Proibir reutilização de embalagens para alimentos. Descarte conforme resíduos químicos local. Manter afastado de ácidos fortes e agentes oxidantes; ventilar área de trabalho.",
-  },
-  {
-    id: "intercap",
-    name: "Intercap",
-    code: "CV-INT-118",
-    license: "renewal",
-    lastUpdated: "2026-01-27T11:00:00.000Z",
-    costPerLiter: 8.42,
-    suggestedSalePrice: 14.6,
-    inventoryLiters: 3_180,
-    composition:
-      "Matriz encapsulante (polímero catiônico / polieletrólito 4–8%), núcleo funcional (ativo de superfície ou perfume em microcápsulas 10–18%), dispersante e estabilizador coloidal 1–3%, conservante aprovado <0,6%, água q.s.p. Tamanho médio de partícula e libertação controlada conforme método interno CV-INT-QC.",
-    mixingInstructions:
-      "Adicionar Intercap na fase aquosa fria (<35 °C) após dissolução de espessantes; agitação moderada (≤120 rpm) para evitar rutura de cápsulas. Homogeneizar 20–30 min; evitar cisalhamento elevado (bomba de lóbulos preferível). Validar estabilidade acelerada 48 h antes de libertar lote.",
-    safetyPrecautions:
-      "Poeira seca irritante respiratório: usar máscara FFP2 na manipulação a granel. Evitar fontes de ignição em solventes co-formulados. Não comprimir seco em superfícies abrasivas. Consultar SDS para descarte de embalagens contaminadas.",
-  },
+    inventoryLiters: 1_000,
+    composition: `${SEALED} Ativos públicos: ${actives}.`,
+    mixingInstructions: usage,
+    safetyPrecautions: "Consultar a SDS harmonizada entregue com a licença. Manter EPI e descarte conforme a jurisdição de uso.",
+  };
+}
+
+/** Acervo técnico oficial — as mesmas 11 formulações do catálogo público. */
+export const FORMULAS: FormulaRecord[] = [
+  documentedFormula(
+    "sabao-oleo-reciclado",
+    "Sabão em Barra com Óleo Reciclado e Dolomita",
+    "CV-SAB-001",
+    "óleo vegetal reciclado, soda cáustica, dolomita",
+    "Pronto após cura e corte. Sem diluição em água.",
+  ),
+  documentedFormula(
+    "sabao-alcool",
+    "Sabão Transparente de Álcool",
+    "CV-SAB-002",
+    "sebo, soda cáustica, álcool",
+    "Pronto após resfriamento. Sem diluição em água.",
+  ),
+  documentedFormula(
+    "detergente-louca",
+    "Detergente Neutro para Louças",
+    "CV-GER-001",
+    "ácido sulfônico, metassilicato, lauril",
+    "Pronto para uso.",
+  ),
+  documentedFormula(
+    "amaciante-roupas",
+    "Amaciante para Roupas",
+    "CV-GER-002",
+    "quaternário de amônio",
+    "Pronto para uso.",
+  ),
+  documentedFormula(
+    "desinfetante-qualidade",
+    "Desinfetante de Boa Qualidade",
+    "CV-GER-003",
+    "lauril, isotiazolinona",
+    "Pronto para uso.",
+  ),
+  documentedFormula(
+    "desinfetante-pinho",
+    "Desinfetante Pinho Sol",
+    "CV-GER-004",
+    "óleo de pinho, ricinoleato de sódio, hipoclorito",
+    "Pronto para uso.",
+  ),
+  documentedFormula(
+    "xampu-veiculos",
+    "Xampu para Veículos",
+    "CV-AUT-001",
+    "ácido sulfônico, metassilicato de sódio, tripolifosfato",
+    "1 para 30 litros de água.",
+  ),
+  documentedFormula(
+    "solupan-alcalino",
+    "Solupan Alcalino Forte",
+    "CV-AUT-002",
+    "amido, soda cáustica, ácido sulfônico",
+    "5 L de concentrado para 200 L de água.",
+  ),
+  documentedFormula(
+    "intercap-fosforico",
+    "Intercap Decapante 1:20 (Ácido Fosfórico / Muriático)",
+    "CV-AUT-003",
+    "ácido fosfórico, ácido sulfônico, ácido muriático",
+    "1 para 20 de água.",
+  ),
+  documentedFormula(
+    "intercap-fluoridrico",
+    "Intercap Decapante Pesado (Ácido Fluorídrico / Muriático)",
+    "CV-AUT-004",
+    "ácido fluorídrico, ácido sulfônico, ácido muriático",
+    "Diluição de uso liberada com a licença.",
+  ),
+  documentedFormula(
+    "limpa-pneu",
+    "Limpa Pneu (Pretinho)",
+    "CV-AUT-005",
+    "glicerina, álcool",
+    "Pronto para uso.",
+  ),
 ];
 
 export function profitPerLiter(row: FormulaRecord): number {

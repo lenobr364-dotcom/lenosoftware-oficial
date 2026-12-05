@@ -84,7 +84,7 @@ export default async function FormulaDetailPage({
         </div>
 
         <p className="mt-10 text-center text-[0.65rem] uppercase tracking-[0.35em] text-gray-600 print:text-gray-500">
-          ChemVault Global · {t("footerNote")}
+          Schönwald Global · {t("footerNote")}
         </p>
       </div>
     </main>

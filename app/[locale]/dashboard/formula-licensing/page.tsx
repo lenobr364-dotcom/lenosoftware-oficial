@@ -56,7 +56,7 @@ export default async function FormulaLicensingPage({ params }: { params: Promise
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-[0.65rem] font-semibold uppercase tracking-[0.32em] text-cyan-200/70">
-              ChemVault Global · Leno.Software
+              Schönwald Global · Leno.Software
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">
               Intelligent industrial formula licensing

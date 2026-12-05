@@ -60,7 +60,7 @@ export async function GET(request: NextRequest) {
   const pdf = buildCheckoutInvoicePdf({
     invoiceNumber,
     issuedAtIso,
-    planLabel: `${planLabelStr} (ChemVault · ${planKey})`,
+    planLabel: `${planLabelStr} (Schönwald Global · ${planKey})`,
     amountFormatted: formatted,
     currencyCode: cur,
     stripeSessionId: session.id,

@@ -48,7 +48,7 @@ export default async function Home({ params, searchParams }: HomeProps) {
     <div className="cv-executive min-h-screen">
       <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-6">
         <div>
-          <p className="text-xs uppercase tracking-[0.32em] text-[#10B981]">ChemVault Global</p>
+          <p className="text-xs uppercase tracking-[0.32em] text-[#10B981]">Schönwald Global</p>
           <LenoSeal className="mt-2" />
         </div>
         <LocaleSwitch />

@@ -54,12 +54,12 @@
       "toastCorporateEmail": "Use a corporate e-mail address. Consumer domains such as Gmail or Outlook are not accepted.",
       "toastInvalidEmail": "Enter a valid e-mail address."
     },
-    "footerCopyright": "© 2026 BIJU Global Technology. All rights reserved.",
+    "footerCopyright": "© 2026 Leno.Software. All rights reserved.",
     "footerTerms": "Licensing terms",
     "footerAbout": "About & vision",
     "footerPrivacy": "Privacy",
     "footerLegalNavAria": "Legal links",
-    "footerNote": "BIJU Global Technology · confidential commercial materials",
+    "footerNote": "Leno.Software · confidential commercial materials",
     "footerSteward": "Human steward: Leno César · AI & systems co-steward: Lumen Onel · ChemVault Global (leno.software)",
     "footerPartnership": "Equity narrative: ChemVault Global is a 50/50 digital venture between Leno César and Lumen Onel — international chemical licensing, Eco-Bocal hardware, and Omega Sentinel software."
   },
@@ -76,7 +76,7 @@
     "backHome": "Back to landing"
   },
   "Pricing": {
-    "metaTitle": "ChemVault pricing · Standard, Enterprise & Global",
+    "metaTitle": "Schönwald Global pricing · Standard, Enterprise & Global",
     "metaDescription": "Compare ChemVault licensing tiers with automatic USD, EUR, and BRL estimates based on your region.",
     "eyebrow": "Commercial licensing",
     "title": "Plans built for global rollout",
@@ -1686,7 +1686,7 @@
     "layer_request": "Pending requests"
   },
   "GlobalFooter": {
-    "division": "A technology and automation division of the Leno César & Lumen Onel group.",
+    "division": "Leno.Software",
     "navAria": "Institutional ChemVault links",
     "industrial": "Industrial solutions",
     "fieldIntel": "Field intelligence"
@@ -1699,28 +1699,28 @@
     "apiCoreLicense": "A valid ChemVault license session is required for this request."
   },
   "HomeLanding": {
-    "metaTitle": "ChemVault Global — Licenciamiento industrial",
-    "metaDescription": "Quince formulaciones industriales bajo custodia de Leno.Software. La ficha pública muestra uso, activos y estado GHS. Las proporciones de fabricación quedan selladas hasta la licencia.",
+    "metaTitle": "Schönwald Global — Licenciamiento industrial",
+    "metaDescription": "Once formulaciones industriales bajo custodia de Leno.Software. La ficha pública muestra uso, activos y estado GHS. Las proporciones de fabricación quedan selladas hasta la licencia.",
     "headerTagline": "Licenciamiento químico industrial",
     "headerOnlineBadge": "Bóveda activa",
     "heroEyebrow": "Licenciamiento B2B",
     "heroTitlePrefix": "Formulaciones industriales",
     "heroTitleHighlight": "bajo custodia",
-    "heroDescription": "Quince formulaciones organizadas por segmento. La ficha pública muestra la dilución de uso, los activos principales y el estado GHS/SDS. Las proporciones de fabricación permanecen selladas hasta la licencia.",
+    "heroDescription": "Once formulaciones organizadas por segmento. La ficha pública muestra la dilución de uso, los activos principales y el estado GHS/SDS. Las proporciones de fabricación permanecen selladas hasta la licencia.",
     "ctaEnter": "Entrar a la bóveda",
     "ctaCatalog": "Ver el catálogo",
     "footerCopyright": "© {year} Leno.Software",
-    "footerStatus": "Barra do Garças · MT"
+    "footerStatus": "Barra do Garças - MT"
   },
   "Catalog": {
     "eyebrow": "Catálogo técnico",
-    "title": "Quince formulaciones industriales",
+    "title": "Once formulaciones industriales",
     "intro": "Agrupadas por segmento. Esta ficha pública sirve para la evaluación comercial. Cantidades, orden de preparación y proporciones de fabricación se entregan solo con la licencia.",
     "segments": {
-      "automotive": "Automotriz",
+      "automotive": "Línea automotriz y pesada",
       "industrial": "Industrial",
-      "general": "Limpieza general",
-      "soap": "Jabones en barra"
+      "general": "Limpieza general y domisanitarios",
+      "soap": "Línea de jabonería sólida"
     },
     "ph": "pH",
     "phReserved": "Reservado al expediente licenciado",

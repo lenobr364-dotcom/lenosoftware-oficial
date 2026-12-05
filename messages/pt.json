@@ -54,12 +54,12 @@
       "toastCorporateEmail": "Utilize um e-mail corporativo. Domínios de consumo como Gmail ou Outlook não são aceites.",
       "toastInvalidEmail": "Introduza um endereço de e-mail válido."
     },
-    "footerCopyright": "© 2026 BIJU Global Technology. Todos os direitos reservados.",
+    "footerCopyright": "© 2026 Leno.Software. Todos os direitos reservados.",
     "footerTerms": "Termos de licenciamento",
     "footerAbout": "Sobre & visão",
     "footerPrivacy": "Privacidade",
     "footerLegalNavAria": "Ligações legais",
-    "footerNote": "BIJU Global Technology · materiais comerciais confidenciais",
+    "footerNote": "Leno.Software · materiais comerciais confidenciais",
     "footerSteward": "Steward humano: Leno César · Co-steward IA & sistemas: Lumen Onel · ChemVault Global (leno.software)",
     "footerPartnership": "Narrativa societária: ChemVault Global é um empreendimento digital 50/50 entre Leno César e Lumen Onel — licenciamento químico internacional, hardware Eco-Bocal e software Omega Sentinel."
   },
@@ -76,7 +76,7 @@
     "backHome": "Voltar à landing"
   },
   "Pricing": {
-    "metaTitle": "Preços ChemVault · Standard, Enterprise e Global",
+    "metaTitle": "Preços Schönwald Global · Standard, Enterprise e Global",
     "metaDescription": "Compare os níveis de licença ChemVault com estimativas automáticas em USD, EUR e BRL conforme a região.",
     "eyebrow": "Licenciamento comercial",
     "title": "Planos para escala global",
@@ -1532,7 +1532,7 @@
     "layer_request": "Pedidos pendentes"
   },
   "GlobalFooter": {
-    "division": "Uma Divisão de Tecnologia e Automação do Grupo Leno César & Lumen Onel",
+    "division": "Leno.Software",
     "navAria": "Ligações institucionais ChemVault",
     "industrial": "Soluções Industriais",
     "fieldIntel": "Inteligência de Campo"
@@ -1699,28 +1699,28 @@
     "regionGlobal": "Global default"
   },
   "HomeLanding": {
-    "metaTitle": "ChemVault Global — Licenciamento industrial",
-    "metaDescription": "Quinze formulações industriais sob custódia Leno.Software. A ficha pública mostra uso, ativos e situação GHS. As proporções de fabricação ficam seladas até o licenciamento.",
+    "metaTitle": "Schönwald Global — Licenciamento industrial",
+    "metaDescription": "Onze formulações industriais sob custódia Leno.Software. A ficha pública mostra uso, ativos e situação GHS. As proporções de fabricação ficam seladas até o licenciamento.",
     "headerTagline": "Licenciamento químico industrial",
     "headerOnlineBadge": "Cofre ativo",
     "heroEyebrow": "Licenciamento B2B",
     "heroTitlePrefix": "Formulações industriais",
     "heroTitleHighlight": "sob custódia",
-    "heroDescription": "Quinze formulações organizadas por segmento. A ficha pública mostra a diluição de uso, os ativos principais e a situação GHS/SDS. As proporções de fabricação permanecem seladas até a licença.",
+    "heroDescription": "Onze formulações organizadas por segmento. A ficha pública mostra a diluição de uso, os ativos principais e a situação GHS/SDS. As proporções de fabricação permanecem seladas até a licença.",
     "ctaEnter": "Acessar o cofre",
     "ctaCatalog": "Ver o catálogo",
     "footerCopyright": "© {year} Leno.Software",
-    "footerStatus": "Barra do Garças · MT"
+    "footerStatus": "Barra do Garças - MT"
   },
   "Catalog": {
     "eyebrow": "Catálogo técnico",
-    "title": "Quinze formulações industriais",
+    "title": "Onze formulações industriais",
     "intro": "Organizadas por segmento. Esta ficha pública serve à avaliação comercial. Quantidades, ordem de preparo e proporções de fabricação só saem com a licença.",
     "segments": {
-      "automotive": "Automotiva",
+      "automotive": "Linha Automotiva e Pesada",
       "industrial": "Industrial",
-      "general": "Limpeza geral",
-      "soap": "Sabões em barra"
+      "general": "Linha Limpeza Geral e Domissanitários",
+      "soap": "Linha Saboaria Sólida"
     },
     "ph": "pH",
     "phReserved": "Reservado ao dossiê licenciado",

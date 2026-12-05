@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { Sparkles, Sprout } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 const spotlightShell = [
   "group relative isolate overflow-hidden rounded-[2rem] p-7 sm:p-8",
@@ -20,7 +20,6 @@ const iconWrap = [
 
 const cards = [
   { titleKey: "spotlightSolupanTitle" as const, bodyKey: "spotlightSolupanBody" as const, Icon: Sparkles },
-  { titleKey: "spotlightNutrientsTitle" as const, bodyKey: "spotlightNutrientsBody" as const, Icon: Sprout },
 ];
 
 export async function BijuProductSpotlights() {

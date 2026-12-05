@@ -4,19 +4,17 @@ import Link from "next/link";
 import { COPY_EN } from "@/lib/copy";
 
 const formulas = [
-  { id: "solupan", name: "Solupan" },
-  { id: "detergente-neutro", name: "Detergente Neutro Premium" },
-  { id: "desengraxante", name: "Desengraxante Industrial" },
-  { id: "multiuso", name: "Limpador Multiuso Lux" },
-  { id: "vidros", name: "Limpa Vidros Cristal" },
-  { id: "clorado", name: "Alvejante Clorado Estável" },
-  { id: "sanitizante", name: "Sanitizante de Superfícies" },
-  { id: "perfume", name: "Essência / Perfume Concentrado" },
-  { id: "amaciante", name: "Amaciante Ultra Macio" },
-  { id: "desincrustante", name: "Desincrustante Ácido Controlado" },
-  { id: "lava-roupas", name: "Lava-Roupas Líquido" },
-  { id: "shampoo-auto", name: "Shampoo Automotivo" },
-  { id: "neutralizador-odores", name: "Neutralizador de Odores" },
+  { id: "sabao-oleo-reciclado", name: "Sabão em Barra com Óleo Reciclado e Dolomita" },
+  { id: "sabao-alcool", name: "Sabão Transparente de Álcool" },
+  { id: "detergente-louca", name: "Detergente Neutro para Louças" },
+  { id: "amaciante-roupas", name: "Amaciante para Roupas" },
+  { id: "desinfetante-qualidade", name: "Desinfetante de Boa Qualidade" },
+  { id: "desinfetante-pinho", name: "Desinfetante Pinho Sol" },
+  { id: "xampu-veiculos", name: "Xampu para Veículos" },
+  { id: "solupan-alcalino", name: "Solupan Alcalino Forte" },
+  { id: "intercap-fosforico", name: "Intercap Decapante 1:20 (Ácido Fosfórico / Muriático)" },
+  { id: "intercap-fluoridrico", name: "Intercap Decapante Pesado (Ácido Fluorídrico / Muriático)" },
+  { id: "limpa-pneu", name: "Limpa Pneu (Pretinho)" },
 ];
 
 export default function DashboardPage() {

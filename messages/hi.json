@@ -54,12 +54,12 @@
       "toastCorporateEmail": "कॉर्पोरेट ईमेल पता उपयोग करें। Gmail या Outlook जैसे उपभोक्ता डोमेन स्वीकार नहीं हैं।",
       "toastInvalidEmail": "कृपया एक मान्य ईमेल पता दर्ज करें।"
     },
-    "footerCopyright": "© 2026 BIJU Global Technology. सर्वाधिकार सुरक्षित।",
+    "footerCopyright": "© 2026 Leno.Software. सर्वाधिकार सुरक्षित।",
     "footerTerms": "लाइसेंसिंग शर्तें",
     "footerAbout": "हमारे बारे में और दृष्टि",
     "footerPrivacy": "गोपनीयता",
     "footerLegalNavAria": "कानूनी लिंक",
-    "footerNote": "BIJU Global Technology · गोपनीय वाणिज्यिक सामग्री",
+    "footerNote": "Leno.Software · गोपनीय वाणिज्यिक सामग्री",
     "footerSteward": "मानव स्टीवर्ड: Leno César · AI व सिस्टम सह-संरक्षक: Lumen Onel · ChemVault Global (leno.software)",
     "footerPartnership": "इक्विटी कथा: ChemVault Global, Leno César और Lumen Onel का 50/50 डिजिटल उद्यम है — अंतरराष्ट्रीय रासायनिक लाइसेंसिंग, Eco-Bocal हार्डवेयर और Omega Sentinel सॉफ़्टवेयर।"
   },
@@ -76,7 +76,7 @@
     "backHome": "लैंडिंग पर वापस जाएँ"
   },
   "Pricing": {
-    "metaTitle": "ChemVault मूल्य निर्धारण · Standard, Enterprise और Global",
+    "metaTitle": "Schönwald Global मूल्य निर्धारण · Standard, Enterprise और Global",
     "metaDescription": "अपने क्षेत्र के आधार पर USD, EUR और BRL में स्वचालित अनुमान के साथ ChemVault लाइसेंस स्तरों की तुलना करें।",
     "eyebrow": "वाणिज्यिक लाइसेंसिंग",
     "title": "वैश्विक रोलआउट के लिए योजनाएँ",
@@ -1532,7 +1532,7 @@
     "layer_request": "लंबित अनुरोध"
   },
   "GlobalFooter": {
-    "division": "Leno César & Lumen Onel समूह की प्रौद्योगिकी और स्वचालन एक इकाई।",
+    "division": "Leno.Software",
     "navAria": "ChemVault संस्थागत लिंक",
     "industrial": "औद्योगिक समाधान",
     "fieldIntel": "क्षेत्रीय बुद्धिमत्ता"
@@ -1699,28 +1699,28 @@
     "regionGlobal": "Global default"
   },
   "HomeLanding": {
-    "metaTitle": "ChemVault Global — औद्योगिक लाइसेंसिंग",
-    "metaDescription": "Leno.Software की अभिरक्षा में पंद्रह औद्योगिक फॉर्मूलेशन। सार्वजनिक पत्रक उपयोग, सक्रिय घटक और GHS स्थिति दिखाता है। निर्माण अनुपात लाइसेंस तक मुहरबंद रहते हैं।",
+    "metaTitle": "Schönwald Global — औद्योगिक लाइसेंसिंग",
+    "metaDescription": "Leno.Software की अभिरक्षा में ग्यारह औद्योगिक फॉर्मूलेशन। सार्वजनिक पत्रक उपयोग, सक्रिय घटक और GHS स्थिति दिखाता है। निर्माण अनुपात लाइसेंस तक मुहरबंद रहते हैं।",
     "headerTagline": "औद्योगिक रासायनिक लाइसेंसिंग",
     "headerOnlineBadge": "वॉल्ट सक्रिय",
     "heroEyebrow": "B2B लाइसेंसिंग",
     "heroTitlePrefix": "औद्योगिक फॉर्मूलेशन",
     "heroTitleHighlight": "अभिरक्षा में",
-    "heroDescription": "पंद्रह फॉर्मूलेशन खंड के अनुसार। सार्वजनिक पत्रक उपयोग तनुकरण, मुख्य सक्रिय घटक और GHS/SDS स्थिति दिखाता है। निर्माण अनुपात लाइसेंस तक मुहरबंद रहते हैं।",
+    "heroDescription": "ग्यारह फॉर्मूलेशन खंड के अनुसार। सार्वजनिक पत्रक उपयोग तनुकरण, मुख्य सक्रिय घटक और GHS/SDS स्थिति दिखाता है। निर्माण अनुपात लाइसेंस तक मुहरबंद रहते हैं।",
     "ctaEnter": "वॉल्ट खोलें",
     "ctaCatalog": "कैटलॉग देखें",
     "footerCopyright": "© {year} Leno.Software",
-    "footerStatus": "Barra do Garças · MT"
+    "footerStatus": "Barra do Garças - MT"
   },
   "Catalog": {
     "eyebrow": "तकनीकी कैटलॉग",
-    "title": "पंद्रह औद्योगिक फॉर्मूलेशन",
+    "title": "ग्यारह औद्योगिक फॉर्मूलेशन",
     "intro": "खंड के अनुसार। यह सार्वजनिक पत्रक व्यावसायिक आकलन के लिए है। मात्रा, निर्माण क्रम और अनुपात केवल लाइसेंस के साथ जारी होते हैं।",
     "segments": {
-      "automotive": "ऑटोमोटिव",
+      "automotive": "ऑटोमोटिव और हेवी-ड्यूटी लाइन",
       "industrial": "औद्योगिक",
-      "general": "सामान्य सफाई",
-      "soap": "बार साबुन"
+      "general": "सामान्य सफाई और घरेलू उत्पाद",
+      "soap": "ठोस साबुन लाइन"
     },
     "ph": "pH",
     "phReserved": "लाइसेंस डॉसियर के लिए आरक्षित",

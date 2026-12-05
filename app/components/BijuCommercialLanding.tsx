@@ -31,7 +31,7 @@ export async function BijuCommercialLanding() {
       <div className="relative z-10 mx-auto w-full max-w-6xl">
         <header className="flex flex-col gap-6 border-b border-[#00d4ff]/20 pb-8 md:flex-row md:items-start md:justify-between">
           <div className="min-w-0">
-            <p className="text-[10px] font-bold uppercase tracking-[0.42em] text-[#00d4ff]">BIJU Tech</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.42em] text-[#00d4ff]">Leno.Software</p>
             <p className="mt-2 text-2xl font-semibold tracking-tight text-white md:text-3xl">Lumen OS v1.0</p>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-gray-500">{t("navTagline")}</p>
             <p className="mt-3 text-[10px] font-medium uppercase tracking-[0.2em] text-[#00d4ff]/55">Campo · máquinas pesadas · telemetria</p>
@@ -99,7 +99,7 @@ export async function BijuCommercialLanding() {
 
         <footer className="relative mx-auto mt-20 max-w-6xl border-t border-[#00d4ff]/15 pb-8 pt-12 md:mt-24">
           <p className="text-center font-mono text-[11px] uppercase tracking-[0.28em] text-[#00d4ff]/75">
-            BIJU Tech — Uma divisão do Grupo Leno César &amp; Lumen Onel
+            Leno.Software
           </p>
           <div className="mt-8 flex flex-col items-center justify-between gap-6 border-t border-white/[0.06] pt-8 text-center md:flex-row md:text-left">
             <div className="space-y-2">

@@ -111,11 +111,16 @@ function CustodyShieldLevel() {
 }
 
 function categoryForFormula(id: string) {
-  const map: Record<string, string> = {
-    solupan: "Desengordurantes Alcalinos",
-    intercap: "Encapsulamento & Polímeros Funcionais",
-  };
-  return map[id] ?? "Especialidades Químicas";
+  if (id === "sabao-oleo-reciclado" || id === "sabao-alcool") return "Linha Saboaria Sólida";
+  if (
+    id === "detergente-louca" ||
+    id === "amaciante-roupas" ||
+    id === "desinfetante-qualidade" ||
+    id === "desinfetante-pinho"
+  ) {
+    return "Linha Limpeza Geral e Domissanitários";
+  }
+  return "Linha Automotiva e Pesada";
 }
 
 function licenseLabel(license: string, t: Awaited<ReturnType<typeof getTranslations>>) {
@@ -453,12 +458,12 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
         </div>
 
             <footer className="rounded-2xl border border-white/10 bg-black/25 px-5 py-8 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-xl md:px-10">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[#D4AF37]/90">ChemVault Global</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.32em] text-[#D4AF37]/90">Schönwald Global</p>
               <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.42em] text-gray-600">Interface interna do cofre</p>
               <p className="mt-8 text-[11px] text-gray-500">
                 Custódia, blindagem de dados e licenciamento são responsabilidades contínuas da plataforma.
               </p>
-              <p className="mt-5 text-[11px] font-medium tracking-[0.24em] text-gray-600">Leno César &amp; Lumen Onel</p>
+              <p className="mt-5 text-[11px] font-medium tracking-[0.24em] text-gray-600">Leno.Software</p>
               <p className="mt-2 text-[10px] uppercase tracking-[0.28em] text-gray-700">Cofre proprietário © {new Date().getFullYear()}</p>
             </footer>
         </section>

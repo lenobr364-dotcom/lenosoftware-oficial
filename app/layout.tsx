@@ -16,7 +16,7 @@ const appOrigin = (process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000").r
 
 export const metadata: Metadata = {
   metadataBase: new URL(appOrigin),
-  title: "ChemVault Global",
+  title: "Schönwald Global",
   description: "Acesso restrito para fórmulas químicas e portfólio de ativos preparado para produção internacional.",
 };
 

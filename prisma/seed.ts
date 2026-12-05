@@ -26,7 +26,7 @@ type SeedRow = {
 
 const formulasData: SeedRow[] = [
   {
-    title: "Sabão em Barra com Óleo Reciclado",
+    title: "Sabão em Barra com Óleo Reciclado e Dolomita",
     category: "Sabão em Barra",
     materials:
       "26L óleo reciclado, 4.6kg soda escama 99%, 10L água, 10kg dolomita, 100ml corante, 140ml essência.",
@@ -49,7 +49,7 @@ const formulasData: SeedRow[] = [
     licensingTags: "HIGH_YIELD_INDUSTRIAL,ECO_BOCAL",
   },
   {
-    title: "Intercap (Decapante c/ Ácido Fluorídrico)",
+    title: "Intercap Decapante Pesado (Ácido Fluorídrico / Muriático)",
     category: "Linha Automotiva",
     materials:
       "41.5L água, 2L ácido sulfônico, 2L ácido fluorídrico, 4L ácido muriático, 500g sal, corante amarelo metanil q.s.p.",
@@ -63,7 +63,7 @@ const formulasData: SeedRow[] = [
     licensingTags: "HIGH_YIELD_INDUSTRIAL,CONTROLLED_ACID",
   },
   {
-    title: "Intercap (Decapante c/ Ácido Fosfórico)",
+    title: "Intercap Decapante 1:20 (Ácido Fosfórico / Muriático)",
     category: "Linha Automotiva",
     materials:
       "32.5L água, 5L ácido muriático, 5L ácido fosfórico 85%, 7.5L ácido sulfônico, corante amarelo metanil q.s.p.",
@@ -75,20 +75,6 @@ const formulasData: SeedRow[] = [
     hardwareIntegrationProfile:
       '{"ecoBocal":{"compatible":true,"notes":"Dosagem monitorada em circuito fechado; Eco-Bocal pode registrar curvas de neutralização pós-uso."}}',
     licensingTags: "HIGH_YIELD_INDUSTRIAL,ECO_BOCAL",
-  },
-  {
-    title: "Módulo Nutrientes & Carbonatos (baixa periculosidade)",
-    category: "Limpeza Geral",
-    materials:
-      "Carbonato de cálcio precipitado (fino), carbonato de magnésio leve, sulfato de magnésio heptahidratado, zeólita suave como suporte, água para pasta úmida opcional.",
-    preparation:
-      "Mistura seca homogênea em misturador de baixa velocidade; embalagem em sacos anti-umidade. Opcional: granulação com ligante alimentar para aplicações agrícolas controladas.",
-    dilution: "Aplicação como condicionador de solo ou correção de pH conforme laudo agronômico — não usar como formulado doméstico sem reclassificação.",
-    technicalDossier:
-      "Resíduos e subprodutos de baixa periculosidade quando segregados de fluxos ácidos ou orgânicos halogenados. Pacote de licenciamento: ficha de destinação agrícola/industrial, limites de metais pesados e traçabilidade de origem.",
-    hardwareIntegrationProfile:
-      '{"ecoBocal":{"compatible":true,"notes":"Dosagem gravimétrica e registro de umidade de armazenagem; integração com balanças de campo."}}',
-    licensingTags: "LOW_HAZARD_RESIDUALS,NUTRIENT_CARBONATE_MODULE",
   },
   {
     title: "Xampu para Veículos",
@@ -140,48 +126,13 @@ const formulasData: SeedRow[] = [
     dilution: "Pronto para uso (base 100L).",
   },
   {
-    title: "Detergente Neutro para Louça",
+    title: "Detergente Neutro para Louças",
     category: "Limpeza Geral",
     materials:
       "44L água, 500g metassilicato, 3kg ácido sulfônico, 500ml brasamida, 600ml soda líquida, 1L lauril, isotiazolinona, corante, essência.",
     preparation:
       "Água. Metassilicato (dissolver). Sulfônico (dissolver). Brasamida. Soda aos poucos até pH 7-8. Lauril, conservante, corante e essência.",
     dilution: "Pronto para uso.",
-  },
-];
-
-/** Catálogo extra (demos executivas) — inserido junto ao seed principal. */
-const catalogExtras: {
-  nome: string;
-  categoria: string;
-  descricao: string;
-  ativo_principal: string;
-  instrucoes: string;
-  licenciada: boolean;
-}[] = [
-  {
-    nome: "Sabão em Barras Glicerinado",
-    categoria: "Limpeza",
-    descricao: "Fórmula premium com alto poder de limpeza e acabamento translúcido.",
-    ativo_principal: "Glicerina Bi-destilada",
-    instrucoes: "Misturar fase A a 80°C…",
-    licenciada: true,
-  },
-  {
-    nome: "Detergente Industrial Gold",
-    categoria: "Industrial",
-    descricao: "Desengraxante de alta performance para superfícies metálicas.",
-    ativo_principal: "Tensoativos Aniônicos",
-    instrucoes: "Diluição recomendada 1:40…",
-    licenciada: true,
-  },
-  {
-    nome: "Amaciante Soft Luxo",
-    categoria: "Limpeza",
-    descricao: "Fragrância prolongada com tecnologia de microcápsulas.",
-    ativo_principal: "Quaternário de Amônio",
-    instrucoes: "Adicionar essência na fase fria…",
-    licenciada: true,
   },
 ];
 
@@ -222,7 +173,7 @@ async function main() {
     };
   });
 
-  const encrypted = [...mainRows, ...catalogExtras].map((row) => encryptFormulaCreateData(row));
+  const encrypted = mainRows.map((row) => encryptFormulaCreateData(row));
 
   await prisma.formula.createMany({
     data: encrypted,
